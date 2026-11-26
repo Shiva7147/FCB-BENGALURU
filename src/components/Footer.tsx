@@ -116,9 +116,9 @@ export const Footer: React.FC = () => {
               <ul className="space-y-2 text-xs font-semibold">
                 <li><Link to="/" className="hover:text-[#EDBB00] transition-colors">Home</Link></li>
                 <li><Link to="/about" className="hover:text-[#EDBB00] transition-colors">About Culés Bengaluru</Link></li>
-                <li><Link to="/join" className="hover:text-[#EDBB00] transition-colors">Join Membership</Link></li>
+                <li><Link to="/membership" className="hover:text-[#EDBB00] transition-colors">Membership</Link></li>
                 <li><Link to="/screenings" className="hover:text-[#EDBB00] transition-colors">Match Screenings</Link></li>
-                <li><Link to="/match-day" className="hover:text-[#EDBB00] transition-colors">Turf Games</Link></li>
+                <li><Link to="/football-team" className="hover:text-[#EDBB00] transition-colors">Football Team</Link></li>
                 <li><Link to="/gallery" className="hover:text-[#EDBB00] transition-colors">Photo Gallery</Link></li>
               </ul>
             </div>

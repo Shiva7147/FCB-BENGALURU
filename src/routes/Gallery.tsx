@@ -27,7 +27,7 @@ export const Gallery: React.FC = () => {
       {/* Photo Collection Point of Contact Banner */}
       <div className="p-4 rounded-2xl bg-white/5 border border-[#EDBB00]/40 text-center text-xs text-gray-300 max-w-2xl mx-auto flex items-center justify-center space-x-2">
         <span className="font-bold text-[#EDBB00]">📸 Photo Submissions:</span>
-        <span>Have matchday photos or videos? Contact <strong className="text-white font-mono">Harroop (+91 99868 99287)</strong> to feature in our gallery.</span>
+        <span>Have matchday photos or videos? Contact <strong className="text-white font-mono">Anudeep (+91 7993866087)</strong> to feature in our gallery.</span>
       </div>
 
       {/* Category Filter Pills */}

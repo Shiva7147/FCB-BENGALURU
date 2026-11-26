@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SectionHeader } from '../components/SectionHeader';
-import { Shield, Users, Trophy, Flame, CheckCircle2, ArrowRight, Heart, Award, Star } from 'lucide-react';
+import { Shield, Users, Trophy, Flame, CheckCircle2, ArrowRight, Heart, Award, Star, Camera } from 'lucide-react';
 import { EmblemBadge } from '../components/EmblemBadge';
+import heroImage from '../assets/hero_matchday.jpg';
 
 export const About: React.FC = () => {
   return (
@@ -18,9 +19,33 @@ export const About: React.FC = () => {
       {/* Main Feature Story Banner with Emblem */}
       <div className="glass-panel-gold rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
-        {/* Left Emblem */}
-        <div className="lg:col-span-5 flex justify-center">
+        {/* Left Emblem & First Screening Photo */}
+        <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-6">
           <EmblemBadge size="lg" />
+
+          {/* First Screening Photo Showcase Below Logo */}
+          <div className="w-full max-w-sm rounded-2xl overflow-hidden border-2 border-[#EDBB00]/60 bg-[#071120] shadow-2xl group transition-all hover:border-[#EDBB00]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/60">
+              <img
+                src={heroImage}
+                alt="FCB Bengaluru First Screening 2021"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071120] via-transparent to-black/30 pointer-events-none" />
+              <div className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-[#004D98]/90 backdrop-blur-md border border-[#EDBB00]/60 text-[#EDBB00] text-[10px] font-mono font-black uppercase tracking-widest shadow-lg flex items-center space-x-1.5">
+                <Camera className="w-3 h-3 text-[#EDBB00]" />
+                <span>FIRST SCREENING • 2021</span>
+              </div>
+            </div>
+            <div className="p-4 text-left bg-gradient-to-b from-[#071120] to-[#040914] border-t border-white/10 space-y-1">
+              <h4 className="text-xs font-black text-white uppercase tracking-tight font-mono">
+                Barça vs Cádiz • Where It All Began
+              </h4>
+              <p className="text-[11px] text-gray-300 leading-relaxed font-sans">
+                Eight strangers, one television screen, and an unspoken bond that sparked the official FC Barcelona Supporters Club in Bengaluru.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Right Story Text (Exact Client Doc Section 1 & 7 Copy) */}

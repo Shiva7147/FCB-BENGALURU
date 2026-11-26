@@ -43,8 +43,10 @@ export function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/membership" element={<Join />} />
                 <Route path="/join" element={<Join />} />
                 <Route path="/screenings" element={<Screenings />} />
+                <Route path="/football-team" element={<MatchDay />} />
                 <Route path="/match-day" element={<MatchDay />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/announcements" element={<Announcements />} />

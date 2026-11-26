@@ -46,10 +46,10 @@ export const Home: React.FC = () => {
             Bengaluru's home for FC Barcelona fans. We bleed blaugrana in the heart of India's garden city.
           </p>
 
-          {/* 3 Core Commercial & Community CTAs (Section 4 Requirement) */}
-          <div className="flex flex-wrap items-center justify-center gap-3 max-w-2xl mx-auto pt-2">
+          {/* 4 Core Commercial & Community CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto pt-2">
             <Link
-              to="/join"
+              to="/membership"
               className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#EDBB00] via-[#F3C623] to-[#B8860B] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-2xl shadow-[#EDBB00]/30 text-center"
             >
               Become a Member
@@ -63,6 +63,13 @@ export const Home: React.FC = () => {
             </Link>
 
             <Link
+              to="/football-team"
+              className="px-6 py-3.5 rounded-xl bg-[#A50044]/80 hover:bg-[#A50044] border border-[#EDBB00]/50 text-white font-extrabold text-xs uppercase tracking-wider transition-all text-center"
+            >
+              Turf & Football Sessions
+            </Link>
+
+            <Link
               to="/shop"
               className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs uppercase tracking-wider transition-all text-center"
             >
@@ -70,19 +77,23 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
-          {/* 3-Second Social Proof Stats Bar (Section 2 Requirement) */}
-          <div className="pt-6 border-t border-white/15 max-w-3xl mx-auto grid grid-cols-3 gap-4 text-center">
-            <div className="bg-black/40 p-3 rounded-2xl border border-white/10 backdrop-blur-md">
-              <span className="text-2xl sm:text-3xl font-black text-[#EDBB00] font-mono block">1,500+</span>
+          {/* Social Proof Stats Bar */}
+          <div className="pt-6 border-t border-white/15 max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div className="bg-black/40 p-3.5 rounded-2xl border border-white/10 backdrop-blur-md">
+              <span className="text-2xl sm:text-3xl font-black text-[#EDBB00] font-mono block">10,000+</span>
+              <span className="text-[10px] sm:text-xs text-gray-300 font-bold uppercase tracking-wider">Culers</span>
+            </div>
+            <div className="bg-black/40 p-3.5 rounded-2xl border border-white/10 backdrop-blur-md">
+              <span className="text-2xl sm:text-3xl font-black text-white font-mono block">150+</span>
               <span className="text-[10px] sm:text-xs text-gray-300 font-bold uppercase tracking-wider">Members</span>
             </div>
-            <div className="bg-black/40 p-3 rounded-2xl border border-white/10 backdrop-blur-md">
-              <span className="text-2xl sm:text-3xl font-black text-white font-mono block">4 Years</span>
-              <span className="text-[10px] sm:text-xs text-gray-300 font-bold uppercase tracking-wider">Strong (Est. 2021)</span>
+            <div className="bg-black/40 p-3.5 rounded-2xl border border-white/10 backdrop-blur-md">
+              <span className="text-2xl sm:text-3xl font-black text-[#A50044] font-mono block">100+</span>
+              <span className="text-[10px] sm:text-xs text-gray-300 font-bold uppercase tracking-wider">Events</span>
             </div>
-            <div className="bg-black/40 p-3 rounded-2xl border border-white/10 backdrop-blur-md">
-              <span className="text-2xl sm:text-3xl font-black text-[#A50044] font-mono block">30+</span>
-              <span className="text-[10px] sm:text-xs text-gray-300 font-bold uppercase tracking-wider">Events Hosted</span>
+            <div className="bg-black/40 p-3.5 rounded-2xl border border-white/10 backdrop-blur-md">
+              <span className="text-2xl sm:text-3xl font-black text-[#EDBB00] font-mono block">{new Date().getFullYear() - 2021} Years</span>
+              <span className="text-[10px] sm:text-xs text-gray-300 font-bold uppercase tracking-wider">Active (Est. 2021)</span>
             </div>
           </div>
         </div>
@@ -184,28 +195,18 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* Live Matchday Hype & Fan Poll */}
-          <LiveMatchHype />
+          {/* Live Matchday Hype & Predicted Line-up Voting */}
+          <LiveMatchHype match={nextMatch} />
         </section>
       )}
 
-      {/* 4. BENGALURU'S CULÉS SECTION (Rules #4 & #5) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#004D98]/40 via-[#060e1a] to-[#A50044]/40 border border-white/10 space-y-6">
-          <span className="text-xs font-mono text-[#EDBB00] uppercase tracking-widest block">AUTHENTIC BENGALURU FOOTBALL CULTURE</span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
-            BENGALURU'S CULÉS
-          </h2>
-          <blockquote className="text-lg sm:text-2xl font-serif text-[#EDBB00] italic border-l-4 border-l-[#A50044] pl-4">
-            "Thousands of kilometres from Barcelona. One heartbeat closer together."
-          </blockquote>
-          <p className="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
-            From evening traffic along Indiranagar 100ft Road to late-night screenings in Koramangala, Bengaluru's Culés carry the Blaugrana blood everywhere. We meet after work, wear our jerseys proudly on Bangalore streets, play weekend kickabouts, and turn local venues into Spotify Camp Nou under the lights.
-          </p>
-        </div>
-      </section>
+      {/* 4. PAST LEGENDARY SCREENINGS SHOWCASE */}
+      <PastLegendaryScreenings />
 
-      {/* 5. WHY WE SHOW UP SECTION (Rule #20) */}
+      {/* 5. MEMBER TESTIMONIALS (Replacing Bengaluru Culers section) */}
+      <TestimonialsSection />
+
+      {/* 6. WHY WE SHOW UP SECTION (Rule #20) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-8">
         <div className="border-l-4 border-l-[#EDBB00] pl-4 space-y-1">
           <span className="text-xs font-mono text-gray-400 uppercase tracking-widest block">OUR PHILOSOPHY</span>
@@ -236,19 +237,13 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. MARQUEE STRIP */}
+      {/* 7. MARQUEE STRIP */}
       <MarqueeScroller
         phrases={['MÉS QUE UN CLUB', 'FORÇA BARÇA', 'BLAUGRANA BENGALURU', 'CULÉS IN BENGALURU', 'MATCH DAY']}
         variant="gold"
       />
 
-      {/* Past Legendary Screenings Showcase */}
-      <PastLegendaryScreenings />
-
-      {/* Community Testimonials (Attendee, Buyer, Member) */}
-      <TestimonialsSection />
-
-      {/* 7. OUR NIGHTS EDITORIAL PHOTO WALL (Rule #7) */}
+      {/* 8. OUR NIGHTS EDITORIAL PHOTO WALL (Rule #7) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between">
           <div>
@@ -343,12 +338,14 @@ export const Home: React.FC = () => {
               Join the official FC Barcelona Supporters Club Bengaluru community for match screenings, turf football, and matchday gatherings.
             </p>
             <div className="pt-4">
-              <Link
-                to="/join"
+              <a
+                href="https://www.instagram.com/fcbbengaluru"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block px-8 py-4 rounded-xl bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl"
               >
                 Join the Barça Bengaluru Community
-              </Link>
+              </a>
             </div>
           </div>
         </div>

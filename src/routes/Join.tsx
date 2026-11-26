@@ -85,12 +85,12 @@ export const Join: React.FC = () => {
     <div className="pt-24 pb-20 space-y-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <SectionHeader
-        badge="BECOME A BENGALURU CULÉ"
-        title="Join The FC Barcelona Supporters Club"
+        badge="FCB BENGALURU MEMBERSHIP"
+        title="FCB Bengaluru Official Membership"
         subtitle="Connect with Barcelona fans in Bengaluru for match screenings, turf games, chants, and unforgettable matchday nights."
       />
 
-      {/* Membership Tiers Comparison (Culer vs Soci - Section 8 Client Document) */}
+      {/* Membership Tiers Comparison (Culer vs Soci) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
         {/* Tier 1: Culer */}
         <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6 relative overflow-hidden flex flex-col justify-between">
@@ -114,55 +114,22 @@ export const Join: React.FC = () => {
               Essential membership for every Barça fan in Bengaluru. Join screening RSVPs, get 10% partner discounts, and your physical membership card.
             </p>
 
-            {/* Dynamic Kit Size Selection */}
-            <div className="space-y-2 pt-2">
-              <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider font-mono">
-                Select Kit / Apparel Size:
-              </label>
-              <div className="flex flex-wrap gap-1.5">
-                {(membershipConfig.availableKitSizes || ['S', 'M', 'L', 'XL', 'XXL', '3XL']).map((sz) => {
-                  const slab = membershipConfig.sizePriceSlabs?.[sz] || 0;
-                  return (
-                    <button
-                      key={sz}
-                      type="button"
-                      onClick={() => setSelectedCulerSize(sz)}
-                      className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
-                        selectedCulerSize === sz
-                          ? 'bg-[#EDBB00] text-[#060e1a] shadow-md scale-105'
-                          : 'bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10'
-                      }`}
-                    >
-                      {sz} {slab > 0 ? `(+₹${slab})` : ''}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             <ul className="space-y-2.5 text-xs text-gray-200 font-sans mt-5">
               <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Priority access to all match screenings</span></li>
               <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span className="font-bold text-white">10% off screening tickets</span></li>
               <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Up to 10% off F&B at partner venues</span></li>
               <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>10% off all official merchandise</span></li>
               <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Member-only broadcasts & community updates</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Physical membership card delivered</span></li>
+              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Customized PVC membership card delivered</span></li>
             </ul>
           </div>
 
-          <div className="space-y-3 pt-6 border-t border-white/10">
-            <button
-              onClick={() => handleAddMembershipToCart('Culer')}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg flex items-center justify-center space-x-2"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>{addedTier === 'Culer' ? 'Added to Cart!' : `Add Culer to Cart • ₹${culerPrice}`}</span>
-            </button>
+          <div className="pt-6 border-t border-white/10">
             <a
-              href={`https://wa.me/919340923809?text=${encodeURIComponent(`Hi Aryaman, I want to join FCB Bengaluru as a Culer Member (Size: ${selectedCulerSize}, ₹${culerPrice})!`)}`}
+              href={`https://wa.me/919340923809?text=${encodeURIComponent(`Hi Aryaman, I want to join FCB Bengaluru as a Culer Member (₹${culerPrice})!`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:bg-[#25D366]/30 transition-all"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:brightness-110 transition-all shadow-xl"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Register via Aryaman's WhatsApp</span>
@@ -190,60 +157,32 @@ export const Join: React.FC = () => {
               <span className="text-xs text-gray-400 font-mono">/ 1 Year Validity</span>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed mt-4">
-              The ultimate Barça Bengaluru experience. Includes official woven scarf goodie kit, 25% screening discounts, VIP seating, and AGM voting rights.
+            {/* Exactly client specified copy */}
+            <p className="text-sm text-gray-100 font-semibold leading-relaxed mt-4">
+              Everything in Basic Membership, plus an exclusive goodie kit.
             </p>
 
-            {/* Dynamic Kit Size Selection */}
-            <div className="space-y-2 pt-2">
-              <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider font-mono">
-                Select Kit / Apparel Size:
-              </label>
-              <div className="flex flex-wrap gap-1.5">
-                {(membershipConfig.availableKitSizes || ['S', 'M', 'L', 'XL', 'XXL', '3XL']).map((sz) => {
-                  const slab = membershipConfig.sizePriceSlabs?.[sz] || 0;
-                  return (
-                    <button
-                      key={sz}
-                      type="button"
-                      onClick={() => setSelectedSociSize(sz)}
-                      className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
-                        selectedSociSize === sz
-                          ? 'bg-[#EDBB00] text-[#060e1a] shadow-md scale-105'
-                          : 'bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10'
-                      }`}
-                    >
-                      {sz} {slab > 0 ? `(+₹${slab})` : ''}
-                    </button>
-                  );
-                })}
+            {/* Scarf Photo Showcase for Soci */}
+            <div className="mt-5 rounded-2xl overflow-hidden border border-[#EDBB00]/60 relative aspect-[3/2] bg-black/40 shadow-xl group">
+              <img
+                src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571429/Scarf_1_ubozbt.jpg"
+                alt="Official FCB Bengaluru Woven Scarf Goodie Kit"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono">
+                <span className="text-[#EDBB00] font-black uppercase bg-[#004D98]/80 px-2.5 py-1 rounded">EXCLUSIVE WOVEN SCARF</span>
+                <span className="text-white text-[11px] font-bold">INCLUDED IN SOCI KIT</span>
               </div>
             </div>
-
-            <ul className="space-y-2.5 text-xs text-gray-200 font-sans mt-5">
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span className="font-bold text-white">Everything in Basic Membership, plus:</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span className="font-bold text-[#EDBB00]">25% off screening tickets</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Up to 15% off F&B at partner venues</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>15% off all official merchandise</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Table reservation (subject to availability)</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span className="font-bold text-white">Exclusive FCB Bengaluru goodie kit with woven scarf</span></li>
-              <li className="flex items-center space-x-2"><Check className="w-4 h-4 text-[#EDBB00] shrink-0" /><span>Priority access to limited-seat Clásico events</span></li>
-            </ul>
           </div>
 
-          <div className="space-y-3 pt-6 border-t border-white/10">
-            <button
-              onClick={() => handleAddMembershipToCart('Soci')}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-xl flex items-center justify-center space-x-2"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>{addedTier === 'Soci' ? 'Added to Cart!' : `Add Soci to Cart • ₹${sociPrice}`}</span>
-            </button>
+          <div className="pt-6 border-t border-white/10">
             <a
-              href={`https://wa.me/919340923809?text=${encodeURIComponent(`Hi Aryaman, I want to join FCB Bengaluru as a Soci Member (Size: ${selectedSociSize}, ₹${sociPrice})!`)}`}
+              href={`https://wa.me/919340923809?text=${encodeURIComponent(`Hi Aryaman, I want to join FCB Bengaluru as a Soci Member (₹${sociPrice}) with the exclusive goodie kit!`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 rounded-xl bg-[#25D366] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:brightness-110 transition-all shadow-md"
+              className="w-full py-3.5 rounded-xl bg-[#25D366] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:brightness-110 transition-all shadow-xl"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Register via Aryaman's WhatsApp</span>
@@ -275,7 +214,7 @@ export const Join: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 text-xs font-mono pt-2">
               <div className="p-3 rounded-xl bg-white/5 border border-white/10">
                 <span className="text-[#EDBB00] font-bold block">✓ Physical Card</span>
-                <span className="text-gray-400 text-[10px]">PVC Card with QR gate entry</span>
+                <span className="text-gray-400 text-[10px]">Customized PVC card</span>
               </div>
               <div className="p-3 rounded-xl bg-white/5 border border-white/10">
                 <span className="text-[#EDBB00] font-bold block">✓ Official Scarf</span>
@@ -339,42 +278,48 @@ export const Join: React.FC = () => {
       <div className="p-6 rounded-3xl bg-[#09152a] border border-[#EDBB00]/40 text-left space-y-4 shadow-xl overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <span className="text-xs font-mono text-[#EDBB00] font-bold uppercase tracking-widest">
-            1,500+ CURRENT BENGALURU CULÉS MEMBERS & COUNTING
+            150+ CURRENT BENGALURU CULÉS MEMBERS & COUNTING
           </span>
           <span className="text-[10px] font-mono text-gray-400">ROLLING MEMBER WALL</span>
         </div>
 
         <div className="overflow-hidden relative py-2">
           <div className="animate-marquee whitespace-nowrap text-xs font-mono font-bold text-gray-300 flex space-x-6">
-            <span>Rohan S. (BLR-001)</span>
+            <span>Rohan Sharma</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Ananya H. (BLR-002)</span>
+            <span>Ananya Hegde</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Karthik V. (BLR-003)</span>
+            <span>Karthik Venkat</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Rahul M. (BLR-042)</span>
+            <span>Rahul Menon</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Sneha R. (BLR-089)</span>
+            <span>Sneha Rao</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Aditya N. (BLR-114)</span>
+            <span>Aditya Nair</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Priya S. (BLR-156)</span>
+            <span>Priya Sundaram</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Vikram M. (BLR-204)</span>
+            <span>Vikram Gowda</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Varun K. (BLR-288)</span>
+            <span>Varun Kulkarni</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Amogh K. (BLR-312)</span>
+            <span>Amogh Kulkarni</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Ajinkya P. (BLR-340)</span>
+            <span>Ajinkya Patil</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Aakash R. (BLR-401)</span>
+            <span>Criston Barboza</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Harroop S. (BLR-450)</span>
+            <span>Sajjad Ali</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Nikhil B. (BLR-512)</span>
+            <span>Vineet Raval</span>
             <span className="text-[#EDBB00]">★</span>
-            <span>Anudeep C. (BLR-550)</span>
+            <span>Harroop Singh</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Aakash Sharma</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Nikhil Bhatt</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Anudeep Challa</span>
           </div>
         </div>
       </div>

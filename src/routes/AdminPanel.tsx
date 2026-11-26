@@ -1232,6 +1232,26 @@ export const AdminPanel: React.FC = () => {
       {/* ========================================================= */}
       {activeTab === 'Turf Football' && (
         <div className="space-y-8 text-left">
+          {/* Turf Coordinator Contact Card */}
+          <div className="glass-panel-gold p-6 rounded-3xl border border-[#EDBB00]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono text-[#EDBB00] font-black uppercase tracking-widest block">
+                FOOTBALL & TURF COORDINATOR CONTACT
+              </span>
+              <h4 className="text-xl font-black text-white uppercase">Ajinkya Patil</h4>
+              <p className="text-xs text-gray-300">Head of Turf Matches, 7v7 Squads & Weekend Session Registrations</p>
+            </div>
+            <a
+              href="https://wa.me/919148427488?text=Hi%20Ajinkya,%20admin%20query%20regarding%20turf%20matches"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 rounded-xl bg-[#25D366] text-[#060e1a] font-extrabold text-xs uppercase flex items-center space-x-2 shadow-md hover:brightness-110 shrink-0"
+            >
+              <span>Ajinkya (+91 91484 27488)</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
           <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4 shadow-2xl">
             <h3 className="text-lg font-black text-white uppercase flex items-center space-x-2 border-b border-white/10 pb-4">
               <Calendar className="w-5 h-5 text-[#EDBB00]" />

@@ -1,20 +1,53 @@
 import React, { useState } from 'react';
-import { Flame, Vote, Users, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Flame, Vote, Users, Sparkles, CheckCircle2, Shield } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { Screening } from '../types';
 
 interface PollOption {
   id: string;
-  name: string;
+  formation: string;
+  lineup: string;
   votes: number;
   color: string;
 }
 
-export const LiveMatchHype: React.FC = () => {
+interface LiveMatchHypeProps {
+  match?: Screening;
+}
+
+export const LiveMatchHype: React.FC<LiveMatchHypeProps> = ({ match }) => {
+  const matchTitle = match ? match.match : 'FC Barcelona vs Real Madrid';
+  const competition = match ? match.competition : 'La Liga • El Clásico';
+
   const [options, setOptions] = useState<PollOption[]>([
-    { id: 'yamal', name: 'Lamine Yamal (Special 1v1 Goal)', votes: 142, color: 'from-[#EDBB00] to-[#B8860B]' },
-    { id: 'raphinha', name: 'Raphinha (Thunderbolt Strike)', votes: 98, color: 'from-[#004D98] to-[#002855]' },
-    { id: 'lewy', name: 'Robert Lewandowski (Header)', votes: 115, color: 'from-[#A50044] to-[#500021]' },
-    { id: 'olmo', name: 'Dani Olmo (Turn & Finish)', votes: 64, color: 'from-[#25D366] to-[#128C7E]' }
+    {
+      id: 'opt-1',
+      formation: '4-3-3 Attacking (Flick Classic)',
+      lineup: 'Lamine Yamal • Lewandowski • Raphinha | Pedri • Casadó • Dani Olmo',
+      votes: 184,
+      color: 'from-[#EDBB00] to-[#B8860B]'
+    },
+    {
+      id: 'opt-2',
+      formation: '4-2-3-1 High Press Control',
+      lineup: 'Yamal • Lewandowski • Ferran | Pedri • Frenkie de Jong • Gavi',
+      votes: 112,
+      color: 'from-[#004D98] to-[#002855]'
+    },
+    {
+      id: 'opt-3',
+      formation: '4-3-3 Speed Counter',
+      lineup: 'Lamine Yamal • Pau Víctor • Raphinha | Fermín López • De Jong • Pedri',
+      votes: 79,
+      color: 'from-[#A50044] to-[#500021]'
+    },
+    {
+      id: 'opt-4',
+      formation: '3-4-3 Overload Dynamic',
+      lineup: 'Balde • Koundé • Cubarsí | Casadó • Pedri • Olmo • Gavi | Front Three',
+      votes: 56,
+      color: 'from-[#25D366] to-[#128C7E]'
+    }
   ]);
 
   const [votedOptionId, setVotedOptionId] = useState<string | null>(null);
@@ -39,17 +72,17 @@ export const LiveMatchHype: React.FC = () => {
         <div>
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#A50044] text-white text-xs font-black uppercase tracking-widest mb-1">
             <Flame className="w-3.5 h-3.5" />
-            <span>LIVE MATCHDAY HYPE CENTRE</span>
+            <span>TACTICAL FAN VOTE • {competition}</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
-            El Clásico Fan Prediction & Venue Check-Ins
+            Predicted Starting XI Voting: {matchTitle}
           </h3>
         </div>
 
         {/* Live Counter Badge */}
         <div className="flex items-center space-x-2 px-4 py-2 rounded-2xl bg-white/5 border border-[#EDBB00]/40 text-xs font-mono">
           <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-ping" />
-          <span className="text-[#EDBB00] font-bold">184 CULÉS CHECKED IN FOR TONIGHT</span>
+          <span className="text-[#EDBB00] font-bold">MATCHDAY LINEUP VOTING ACTIVE</span>
         </div>
       </div>
 
@@ -57,10 +90,10 @@ export const LiveMatchHype: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-mono text-gray-300 font-bold uppercase">
-            COMMUNITY POLL: Who scores first for Barça in El Clásico?
+            Vote for your predicted / preferred starting lineup for {matchTitle}:
           </span>
           <span className="text-xs font-mono text-[#EDBB00] font-bold">
-            {totalVotes} Total Votes
+            {totalVotes} Culés Voted
           </span>
         </div>
 
@@ -88,17 +121,20 @@ export const LiveMatchHype: React.FC = () => {
                   style={{ width: `${percentage}%` }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <div className="space-y-0.5">
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="space-y-1 flex-1">
                     <span className="text-sm font-black text-white uppercase block">
-                      {opt.name}
+                      {opt.formation}
                     </span>
-                    <span className="text-[10px] font-mono text-gray-300 font-bold">
+                    <p className="text-[11px] text-gray-300 font-mono leading-tight">
+                      {opt.lineup}
+                    </p>
+                    <span className="text-[10px] font-mono text-[#EDBB00] font-bold block pt-1">
                       {opt.votes} Votes
                     </span>
                   </div>
 
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-2 shrink-0">
                     <span className="text-base font-black text-[#EDBB00] font-mono">
                       {percentage}%
                     </span>

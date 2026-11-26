@@ -3,6 +3,7 @@ import { SectionHeader } from '../components/SectionHeader';
 import { ImageWithFallback } from '../components/PosterFallback';
 import { useAdmin } from '../context/AdminContext';
 import { Calendar, Clock, MapPin, Ticket, Trophy, Info, ExternalLink } from 'lucide-react';
+import { YoutubeIcon } from '../components/SocialIcons';
 
 import { ScreeningHubPlanner } from '../components/ScreeningHubPlanner';
 
@@ -163,9 +164,16 @@ export const Screenings: React.FC = () => {
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 ) : (
-                  <span className="flex-1 py-3 text-center rounded-xl bg-white/5 border border-white/10 text-gray-400 font-bold text-xs uppercase tracking-wider">
-                    Screening Concluded
-                  </span>
+                  <a
+                    href="https://www.youtube.com/@HaanFootball"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center space-x-2"
+                  >
+                    <YoutubeIcon className="w-4 h-4" />
+                    <span>Watch Highlights on YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 )}
               </div>
 

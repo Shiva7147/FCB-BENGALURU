@@ -8,27 +8,30 @@ export const TestimonialsSection: React.FC = () => {
       category: 'Screening Attendee',
       icon: Ticket,
       quote: "Attending my first El Clásico screening at Indiranagar was insane! 500+ Culés singing Cant del Barça together gave me goosebumps. It felt like being at Spotify Camp Nou.",
-      author: "Aditya Nair",
+      author: "Criston Barboza",
       role: "Screening Regular • Indiranagar",
-      rating: 5
+      rating: 5,
+      avatar: "https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571430/Criston_d8e9e2.jpg"
     },
     {
-      id: 't-[#EDBB00]',
+      id: 't-2',
       category: 'Merchandise Buyer',
       icon: ShoppingBag,
       quote: "The FCB Bengaluru scarf quality is top notch! Heavy double-layer knit with authentic Blaugrana colors. I wear it to every match night.",
-      author: "Sneha Rao",
+      author: "Vineet Raval",
       role: "Soci Member • Koramangala",
-      rating: 5
+      rating: 5,
+      avatar: "https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571433/Vineet_ewenol.jpg"
     },
     {
       id: 't-3',
       category: 'Culer Member',
       icon: Shield,
       quote: "Joining FCB Bengaluru is the best decision I made. From weekend turf games to VIP screening perks, the community welcomed me from day one.",
-      author: "Kiran Kumar",
+      author: "Sajjad Ali",
       role: "Culer Member • HSR Layout",
-      rating: 5
+      rating: 5,
+      avatar: "https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571430/Sajjad_Ali_zkyzip.jpg"
     }
   ];
 
@@ -69,9 +72,16 @@ export const TestimonialsSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/10 font-sans">
-                <span className="text-sm font-black text-white uppercase block">{t.author}</span>
-                <span className="text-[11px] font-mono text-[#EDBB00] block mt-0.5">{t.role}</span>
+              <div className="pt-4 border-t border-white/10 font-sans flex items-center space-x-3">
+                <img
+                  src={t.avatar}
+                  alt={t.author}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-[#EDBB00]/60 shadow-md shrink-0"
+                />
+                <div>
+                  <span className="text-sm font-black text-white uppercase block leading-tight">{t.author}</span>
+                  <span className="text-[11px] font-mono text-[#EDBB00] block mt-0.5">{t.role}</span>
+                </div>
               </div>
             </div>
           );

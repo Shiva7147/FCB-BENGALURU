@@ -24,9 +24,9 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Join', path: '/join' },
+    { name: 'Membership', path: '/membership' },
     { name: 'Screenings', path: '/screenings' },
-    { name: 'Match Day', path: '/match-day' },
+    { name: 'Football Team', path: '/football-team' },
     { name: 'Gallery', path: '/gallery' },
     { name: 'Announcements', path: '/announcements' },
     { name: 'Chants', path: '/chants' },

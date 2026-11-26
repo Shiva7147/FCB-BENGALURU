@@ -71,36 +71,17 @@ export const ScreeningHubPlanner: React.FC = () => {
   return (
     <div className="glass-panel-gold p-6 sm:p-10 rounded-3xl border border-[#EDBB00]/40 text-left space-y-8 shadow-2xl">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-6">
-        <div>
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#004D98]/50 text-[#EDBB00] text-xs font-black uppercase tracking-widest mb-1">
-            <Compass className="w-3.5 h-3.5" />
-            <span>CULÉS EXPRESS ROUTE PLANNER</span>
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
-            Bengaluru Screening Hubs & Navigation
-          </h3>
-          <p className="text-xs text-gray-300">
-            Find your nearest venue, check metro proximity, screen specs, and launch instant navigation.
-          </p>
+      <div className="border-b border-white/10 pb-6">
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#004D98]/50 text-[#EDBB00] text-xs font-black uppercase tracking-widest mb-1">
+          <Compass className="w-3.5 h-3.5" />
+          <span>CULÉS EXPRESS ROUTE PLANNER</span>
         </div>
-
-        {/* Hub Tabs */}
-        <div className="flex flex-wrap gap-2">
-          {hubs.map(h => (
-            <button
-              key={h.id}
-              onClick={() => setActiveHub(h)}
-              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                activeHub.id === h.id
-                  ? 'bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] shadow-lg scale-105'
-                  : 'bg-white/5 text-gray-300 hover:bg-white/10'
-              }`}
-            >
-              {h.name.split(' ')[0]}
-            </button>
-          ))}
-        </div>
+        <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+          Bengaluru Screening Hubs & Navigation
+        </h3>
+        <p className="text-xs text-gray-300">
+          Find your nearest venue, check metro proximity, screen specs, and launch instant navigation.
+        </p>
       </div>
 
       {/* Selected Hub Details Card */}
@@ -149,16 +130,6 @@ export const ScreeningHubPlanner: React.FC = () => {
                 {activeHub.coverCharge}
               </p>
             </div>
-
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-              <div className="flex items-center space-x-2 text-gray-300 font-bold uppercase">
-                <Car className="w-4 h-4 text-[#EDBB00]" />
-                <span>Parking Info</span>
-              </div>
-              <p className="text-gray-300 leading-relaxed text-[11px]">
-                {activeHub.parking}
-              </p>
-            </div>
           </div>
 
           <div className="pt-2 flex flex-wrap gap-4">
@@ -186,18 +157,7 @@ export const ScreeningHubPlanner: React.FC = () => {
               <p className="text-xs text-[#EDBB00] font-mono">{activeHub.zone}</p>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/40 border border-white/10 text-[11px] font-mono text-gray-300 text-left space-y-1">
-              <div className="flex justify-between">
-                <span>Matchday Gate:</span>
-                <span className="text-white font-bold">Open 45m before Kickoff</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Entry Pass:</span>
-                <span className="text-[#EDBB00] font-bold">QR / Name RSVP</span>
-              </div>
-            </div>
-
-            <p className="text-[10px] text-gray-400 font-mono italic">
+            <p className="text-xs text-gray-400 font-mono italic pt-2">
               "Indiranagar & Koramangala hubs atmosphere guaranteed 100% Barça."
             </p>
           </div>
