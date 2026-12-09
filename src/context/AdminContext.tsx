@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
-import { Screening, Announcement, GalleryItem, Product, CoreMember, TurfEvent, MembershipConfig } from '../types';
+import { Screening, Announcement, GalleryItem, Product, CoreMember, TurfEvent, MembershipConfig, ScreeningMediaConfig } from '../types';
 import {
   INITIAL_ANNOUNCEMENTS,
   INITIAL_GALLERY,
@@ -12,7 +12,9 @@ import {
   loadStoredProducts,
   saveStoredProducts,
   loadStoredMembershipConfig,
-  saveStoredMembershipConfig
+  saveStoredMembershipConfig,
+  loadStoredScreeningMedia,
+  saveStoredScreeningMedia
 } from '../lib/store';
 
 interface AdminContextType {
@@ -23,10 +25,12 @@ interface AdminContextType {
   coreMembers: CoreMember[];
   turfEvents: TurfEvent[];
   membershipConfig: MembershipConfig;
+  screeningMedia: ScreeningMediaConfig;
   // Screening / Event CRUD
   addScreening: (item: Omit<Screening, 'id' | 'rsvpCount'>) => void;
   updateScreening: (id: string, item: Partial<Screening>) => void;
   deleteScreening: (id: string) => void;
+  updateScreeningMedia: (config: Partial<ScreeningMediaConfig>) => void;
   // Product / Merch CRUD
   addProduct: (item: Omit<Product, 'id'>) => void;
   updateProduct: (id: string, item: Partial<Product>) => void;
@@ -35,9 +39,13 @@ interface AdminContextType {
   updateMembershipConfig: (config: Partial<MembershipConfig>) => void;
   // Others
   addAnnouncement: (item: Omit<Announcement, 'id'>) => void;
+  deleteAnnouncement: (id: string) => void;
   addGalleryItem: (item: Omit<GalleryItem, 'id'>) => void;
+  deleteGalleryItem: (id: string) => void;
   addCoreMember: (item: Omit<CoreMember, 'id'>) => void;
+  deleteCoreMember: (id: string) => void;
   addTurfEvent: (item: Omit<TurfEvent, 'id' | 'slotsTaken'>) => void;
+  deleteTurfEvent: (id: string) => void;
   rsvpScreening: (id: string) => void;
   // Editing guard flag ref to prevent polling overwrites
   isEditingRef: React.MutableRefObject<boolean>;
@@ -45,8 +53,8 @@ interface AdminContextType {
 
 const STORAGE_KEYS = {
   ANNOUNCEMENTS: 'fcb_bengaluru_announcements_v2',
-  GALLERY: 'fcb_bengaluru_gallery_v2',
-  CORE_MEMBERS: 'fcb_bengaluru_core_members_v2',
+  GALLERY: 'fcb_bengaluru_gallery_v4',
+  CORE_MEMBERS: 'fcb_bengaluru_core_members_v3',
   TURF_EVENTS: 'fcb_bengaluru_turf_events_v2'
 };
 
@@ -56,6 +64,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [screenings, setScreenings] = useState<Screening[]>(() => loadStoredScreenings());
   const [products, setProducts] = useState<Product[]>(() => loadStoredProducts());
   const [membershipConfig, setMembershipConfig] = useState<MembershipConfig>(() => loadStoredMembershipConfig());
+  const [screeningMedia, setScreeningMedia] = useState<ScreeningMediaConfig>(() => loadStoredScreeningMedia());
 
   // Editing guard ref to prevent 4s polling from overwriting active form inputs
   const isEditingRef = useRef<boolean>(false);
@@ -114,10 +123,12 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const latestScreenings = loadStoredScreenings();
       const latestProducts = loadStoredProducts();
       const latestConfig = loadStoredMembershipConfig();
+      const latestMedia = loadStoredScreeningMedia();
 
       setScreenings(latestScreenings);
       setProducts(latestProducts);
       setMembershipConfig(latestConfig);
+      setScreeningMedia(latestMedia);
     };
 
     const interval = setInterval(fetchRemoteData, 4000);
@@ -210,6 +221,16 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     saveStoredMembershipConfig(updated);
   };
 
+  // SCREENING MEDIA CONFIG
+  const updateScreeningMedia = (newConfig: Partial<ScreeningMediaConfig>) => {
+    const updated: ScreeningMediaConfig = {
+      ...screeningMedia,
+      ...newConfig
+    };
+    setScreeningMedia(updated);
+    saveStoredScreeningMedia(updated);
+  };
+
   // OTHERS
   const addAnnouncement = (item: Omit<Announcement, 'id'>) => {
     const newItem: Announcement = {
@@ -217,6 +238,10 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       id: `ann-${Date.now()}`
     };
     setAnnouncements(prev => [newItem, ...prev]);
+  };
+
+  const deleteAnnouncement = (id: string) => {
+    setAnnouncements(prev => prev.filter(a => a.id !== id));
   };
 
   const addGalleryItem = (item: Omit<GalleryItem, 'id'>) => {
@@ -227,12 +252,20 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setGallery(prev => [newItem, ...prev]);
   };
 
+  const deleteGalleryItem = (id: string) => {
+    setGallery(prev => prev.filter(g => g.id !== id));
+  };
+
   const addCoreMember = (item: Omit<CoreMember, 'id'>) => {
     const newItem: CoreMember = {
       ...item,
       id: `cm-${Date.now()}`
     };
     setCoreMembers(prev => [...prev, newItem]);
+  };
+
+  const deleteCoreMember = (id: string) => {
+    setCoreMembers(prev => prev.filter(m => m.id !== id));
   };
 
   const addTurfEvent = (item: Omit<TurfEvent, 'id' | 'slotsTaken'>) => {
@@ -242,6 +275,10 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       slotsTaken: 1
     };
     setTurfEvents(prev => [newItem, ...prev]);
+  };
+
+  const deleteTurfEvent = (id: string) => {
+    setTurfEvents(prev => prev.filter(t => t.id !== id));
   };
 
   const rsvpScreening = (id: string) => {
@@ -260,17 +297,23 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         coreMembers,
         turfEvents,
         membershipConfig,
+        screeningMedia,
         addScreening,
         updateScreening,
         deleteScreening,
+        updateScreeningMedia,
         addProduct,
         updateProduct,
         deleteProduct,
         updateMembershipConfig,
         addAnnouncement,
+        deleteAnnouncement,
         addGalleryItem,
+        deleteGalleryItem,
         addCoreMember,
+        deleteCoreMember,
         addTurfEvent,
+        deleteTurfEvent,
         rsvpScreening,
         isEditingRef
       }}

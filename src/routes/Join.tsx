@@ -40,9 +40,7 @@ export const Join: React.FC = () => {
         price: price,
         originalPrice: isSoci ? price + 300 : price + 100,
         description: `1-Year Official FCB Bengaluru ${tier} Membership Pass. Includes physical membership card, matchday discounts, and kit in size ${size}.`,
-        imageUrl: isSoci
-          ? 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'
-          : 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80',
+        imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571429/Scarf_1_ubozbt.jpg',
         category: 'Collectibles',
         sizes: membershipConfig.availableKitSizes || ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
         inStock: true,
@@ -73,12 +71,12 @@ export const Join: React.FC = () => {
   };
 
   const benefits = [
-    { title: 'Exclusive Screening Entry Passes', desc: 'Priority access and discounted cover charges for all El Clásico & Champions League screenings.' },
-    { title: 'Weekend Turf Football Sessions', desc: 'Weekly 7v7 and 5v5 friendly matches across Koramangala, Indiranagar, and Yelahanka.' },
-    { title: 'Community WhatsApp Access', desc: 'Direct connection to 1,200+ FC Barcelona supporters in Bangalore for banter and match discussions.' },
-    { title: 'Official Supporter Gear Discounts', desc: 'Special pricing on Supporters Club jerseys, scarves, caps, and enamel badges.' },
-    { title: 'Chant & Atmosphere Leadership', desc: 'Learn and lead authentic Catalan stadium chants during live match screenings.' },
-    { title: 'Annual Community Meetups', desc: 'BBQ nights, AGM gatherings, and inter-fan club football tournaments.' }
+    { title: 'Priority Screening Access & Discounts', desc: 'Get 48-hour priority booking access plus 10% off (Culer) or 25% off (Soci) on all El Clásico & UCL screening tickets.' },
+    { title: 'Partner Venue F&B Savings', desc: 'Enjoy up to 10% off (Culer) or up to 15% off (Soci) on food and beverages at our official Bengaluru screening venues.' },
+    { title: 'Official Merchandise Discounts', desc: 'Save 10% (Culer) or 15% (Soci) on official FCB Bengaluru scarves, kits, and limited-edition supporter drops.' },
+    { title: 'Customized Physical PVC Card', desc: 'Every member receives an official FCB Bengaluru customized PVC membership card valid for 1 full year from purchase.' },
+    { title: 'Exclusive Soci Goodie Kit & Table Reservations', desc: 'Soci members receive the official woven FCB Bengaluru scarf goodie kit plus priority table reservations (subject to availability).' },
+    { title: 'Member-Only Broadcasts & Turf Priority', desc: 'Direct access to member-only announcements, weekend turf football sessions, and annual FCB Bengaluru galas.' }
   ];
 
   return (
@@ -89,6 +87,56 @@ export const Join: React.FC = () => {
         title="FCB Bengaluru Official Membership"
         subtitle="Connect with Barcelona fans in Bengaluru for match screenings, turf games, chants, and unforgettable matchday nights."
       />
+
+      {/* Member Names Rolling Wall (Placed right at the top of Membership) */}
+      <div className="p-6 rounded-3xl bg-[#09152a] border border-[#EDBB00]/40 text-left space-y-4 shadow-xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <span className="text-xs font-mono text-[#EDBB00] font-bold uppercase tracking-widest">
+            150+ CURRENT BENGALURU CULÉS MEMBERS & COUNTING
+          </span>
+          <span className="text-[10px] font-mono text-gray-400">ROLLING MEMBER WALL</span>
+        </div>
+
+        <div className="overflow-hidden relative py-2">
+          <div className="animate-marquee whitespace-nowrap text-xs font-mono font-bold text-gray-300 flex space-x-6">
+            <span>Rohan Sharma</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Ananya Hegde</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Karthik Venkat</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Rahul Menon</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Sneha Rao</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Aditya Nair</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Priya Sundaram</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Vikram Gowda</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Varun Kulkarni</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Amogh Kulkarni</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Ajinkya Patil</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Criston Barboza</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Sajjad Ali</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Vineet Raval</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Harroop Singh</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Aakash Sharma</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Nikhil Bhatt</span>
+            <span className="text-[#EDBB00]">★</span>
+            <span>Anudeep Challa</span>
+          </div>
+        </div>
+      </div>
 
       {/* Membership Tiers Comparison (Culer vs Soci) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
@@ -250,7 +298,7 @@ export const Join: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-3">
             <div className="h-44 rounded-2xl overflow-hidden border border-white/10">
-              <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Screening atmosphere" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="Screening atmosphere" className="w-full h-full object-cover" />
             </div>
             <h4 className="text-base font-black text-white uppercase">Front-Row Screening Passes</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Priority venue entry, reserved front-row seats, and discounted cover charges at Indiranagar & Koramangala hubs.</p>
@@ -270,56 +318,6 @@ export const Join: React.FC = () => {
             </div>
             <h4 className="text-base font-black text-white uppercase">Annual Galas & BBQ Meetups</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Celebrate trophyless or treble seasons together at annual fan galas, AGM discussions, and community dinners.</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Member Names Rolling Wall */}
-      <div className="p-6 rounded-3xl bg-[#09152a] border border-[#EDBB00]/40 text-left space-y-4 shadow-xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <span className="text-xs font-mono text-[#EDBB00] font-bold uppercase tracking-widest">
-            150+ CURRENT BENGALURU CULÉS MEMBERS & COUNTING
-          </span>
-          <span className="text-[10px] font-mono text-gray-400">ROLLING MEMBER WALL</span>
-        </div>
-
-        <div className="overflow-hidden relative py-2">
-          <div className="animate-marquee whitespace-nowrap text-xs font-mono font-bold text-gray-300 flex space-x-6">
-            <span>Rohan Sharma</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Ananya Hegde</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Karthik Venkat</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Rahul Menon</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Sneha Rao</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Aditya Nair</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Priya Sundaram</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Vikram Gowda</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Varun Kulkarni</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Amogh Kulkarni</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Ajinkya Patil</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Criston Barboza</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Sajjad Ali</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Vineet Raval</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Harroop Singh</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Aakash Sharma</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Nikhil Bhatt</span>
-            <span className="text-[#EDBB00]">★</span>
-            <span>Anudeep Challa</span>
           </div>
         </div>
       </div>
@@ -350,7 +348,7 @@ export const Join: React.FC = () => {
             {/* Rule #10 CTA Buttons */}
             <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/fcbbengaluru"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#EDBB00] text-white font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all"
@@ -360,13 +358,13 @@ export const Join: React.FC = () => {
               </a>
 
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919340923809?text=Hi%20Aryaman,%20I%20would%20like%20to%20join%20the%20FCB%20Bengaluru%20members%20community!"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-3 rounded-xl bg-[#25D366]/20 border border-[#25D366]/40 hover:bg-[#25D366]/30 text-white font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                <span>Join WhatsApp Group</span>
+                <span>Message Aryaman on WhatsApp</span>
               </a>
 
               <a

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Flame, Play, Trophy, Users, Star, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroImage from '../assets/hero_matchday.jpg';
 
 export const PastLegendaryScreenings: React.FC = () => {
   const legendaryEvents = [
@@ -10,7 +11,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Indiranagar Sports Arena',
       date: '500+ Culés Attended',
       highlights: '90th-Minute Winner, Pyro Celebrations, Chants echoing across 100ft Road.',
-      image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+      image: heroImage,
       tag: 'RECORD BREAKING'
     },
     {

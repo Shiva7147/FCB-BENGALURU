@@ -102,6 +102,12 @@ export interface MembershipConfig {
   platformFee: number;
   availableKitSizes: string[];
   sizePriceSlabs: Record<string, number>;
+  razorpayKeyId?: string;
+}
+
+export interface ScreeningMediaConfig {
+  driveFolderUrl: string;
+  scrollerImages: string[];
 }
 
 export interface TurfEvent {

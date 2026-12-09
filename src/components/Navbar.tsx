@@ -70,14 +70,14 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-1">
+            <nav className="hidden xl:flex items-center space-x-0.5">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition-all whitespace-nowrap ${
+                    className={`px-2 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap ${
                       isActive
                         ? 'text-[#EDBB00] bg-[#004D98]/50 border border-[#EDBB00]/40 shadow-sm'
                         : 'text-gray-300 hover:text-white hover:bg-white/5'
@@ -114,7 +114,7 @@ export const Navbar: React.FC = () => {
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:text-[#EDBB00]"
+                className="xl:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:text-[#EDBB00]"
                 aria-label="Toggle Navigation Drawer"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -127,7 +127,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           <div
             className="fixed inset-0 bg-black/80 backdrop-blur-md"
             onClick={() => setMobileMenuOpen(false)}

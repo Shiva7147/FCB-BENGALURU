@@ -31,28 +31,11 @@ export const Shop: React.FC = () => {
       <SectionHeader
         badge="OFFICIAL MERCHANDISE"
         title="THE FIRST DROP"
-        subtitle="Gear up in official Bengaluru Culés apparel, woven matchday scarves, snapback caps, and jerseys."
+        subtitle="Gear up with the official FCB Bengaluru Scarf — crafted in Blaugrana blue, garnet red, and gold."
       />
 
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-              selectedCategory === cat
-                ? 'bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] shadow-lg scale-105'
-                : 'bg-white/5 text-gray-300 hover:bg-white/10'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
       {/* Products Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className={filteredProducts.length === 1 ? 'max-w-lg mx-auto' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8'}>
         {filteredProducts.map((prod) => (
           <div
             key={prod.id}

@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Screening, Product, MembershipConfig } from '../types';
+import { normalizeDriveImageUrl } from '../lib/store';
 
 type AdminTab = 'Screenings' | 'Merchandise' | 'Membership' | 'Announcements' | 'Gallery' | 'Core Team' | 'Turf Football';
 
@@ -34,22 +35,30 @@ export const AdminPanel: React.FC = () => {
     coreMembers,
     turfEvents,
     membershipConfig,
+    screeningMedia,
     addScreening,
     updateScreening,
     deleteScreening,
+    updateScreeningMedia,
     addProduct,
     updateProduct,
     deleteProduct,
     updateMembershipConfig,
     addAnnouncement,
+    deleteAnnouncement,
     addGalleryItem,
+    deleteGalleryItem,
     addCoreMember,
+    deleteCoreMember,
     addTurfEvent,
+    deleteTurfEvent,
     isEditingRef
   } = useAdmin();
 
   const [activeTab, setActiveTab] = useState<AdminTab>('Screenings');
   const [successMsg, setSuccessMsg] = useState('');
+  const [driveUrlInput, setDriveUrlInput] = useState(screeningMedia.driveFolderUrl);
+  const [newScrollerImageUrl, setNewScrollerImageUrl] = useState('');
 
   // -------------------------------------------------------------
   // 1. SCREENING / EVENT STATE
@@ -601,6 +610,103 @@ export const AdminPanel: React.FC = () => {
               ))}
             </div>
           </div>
+
+          {/* Screening Drive Folder & Photo Scroller Manager */}
+          <div className="glass-panel-gold p-6 sm:p-8 rounded-3xl border border-[#EDBB00]/40 space-y-6 shadow-2xl">
+            <div className="border-b border-white/10 pb-4">
+              <h3 className="text-lg font-black text-white uppercase tracking-tight flex items-center space-x-2">
+                <ImageIcon className="w-5 h-5 text-[#EDBB00]" />
+                <span>Screening Photos & Google Drive Scroller</span>
+              </h3>
+              <p className="text-xs text-gray-300 mt-1">
+                Paste your public Google Drive folder link and add screening photo links (Drive file links are auto-converted).
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-gray-300 uppercase mb-1">
+                  Public Google Drive Folder Link
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    placeholder="https://drive.google.com/drive/folders/..."
+                    value={driveUrlInput}
+                    onFocus={() => { isEditingRef.current = true; }}
+                    onChange={e => setDriveUrlInput(e.target.value)}
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm font-mono focus:border-[#EDBB00] outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      isEditingRef.current = false;
+                      updateScreeningMedia({ driveFolderUrl: driveUrlInput.trim() });
+                      notifySuccess('Screening Drive folder link updated!');
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-[#EDBB00] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider hover:brightness-110 shrink-0"
+                  >
+                    Save Drive Link
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-300 uppercase mb-1">
+                  Add Photo URL to Screening Scroller
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    placeholder="https://drive.google.com/file/d/... or direct image URL"
+                    value={newScrollerImageUrl}
+                    onFocus={() => { isEditingRef.current = true; }}
+                    onChange={e => setNewScrollerImageUrl(e.target.value)}
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm font-mono focus:border-[#EDBB00] outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!newScrollerImageUrl.trim()) return;
+                      isEditingRef.current = false;
+                      const normalized = normalizeDriveImageUrl(newScrollerImageUrl);
+                      updateScreeningMedia({
+                        scrollerImages: [normalized, ...screeningMedia.scrollerImages]
+                      });
+                      setNewScrollerImageUrl('');
+                      notifySuccess('Photo added to Screening Scroller!');
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-[#004D98] border border-[#EDBB00]/50 text-white font-extrabold text-xs uppercase tracking-wider hover:brightness-110 shrink-0"
+                  >
+                    + Add Photo
+                  </button>
+                </div>
+              </div>
+
+              {screeningMedia.scrollerImages.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 pt-2">
+                  {screeningMedia.scrollerImages.map((imgUrl, idx) => (
+                    <div key={idx} className="relative group rounded-xl overflow-hidden border border-white/15 aspect-[16/10] bg-black/40">
+                      <img src={imgUrl} alt={`Scroller ${idx + 1}`} className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateScreeningMedia({
+                            scrollerImages: screeningMedia.scrollerImages.filter((_, i) => i !== idx)
+                          });
+                          notifySuccess('Photo removed from scroller.');
+                        }}
+                        className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-red-600/90 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Remove photo"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
@@ -971,6 +1077,24 @@ export const AdminPanel: React.FC = () => {
                 </div>
               </div>
 
+              {/* Razorpay Payment Gateway Key ID */}
+              <div className="p-5 rounded-2xl bg-[#004D98]/20 border border-[#EDBB00]/40 space-y-2">
+                <span className="text-xs font-mono text-[#EDBB00] font-bold uppercase block">
+                  Razorpay Public Key ID (Merchandise & Checkout)
+                </span>
+                <input
+                  type="text"
+                  placeholder="rzp_live_xxxxxxxxxxxxx or rzp_test_xxxxxxxxxxxxx"
+                  value={membershipForm.razorpayKeyId || ''}
+                  onFocus={() => { isEditingRef.current = true; }}
+                  onChange={e => setMembershipForm({ ...membershipForm, razorpayKeyId: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm font-mono focus:border-[#EDBB00] outline-none"
+                />
+                <p className="text-[11px] text-gray-300">
+                  Paste your Razorpay Key ID here (or set <code className="text-[#EDBB00]">VITE_RAZORPAY_KEY_ID</code> in Vercel env) to enable live UPI, card, and netbanking checkout.
+                </p>
+              </div>
+
               <div className="pt-2">
                 <button
                   type="submit"
@@ -1062,6 +1186,28 @@ export const AdminPanel: React.FC = () => {
               </button>
             </form>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {announcements.map((ann) => (
+              <div key={ann.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono text-[#EDBB00] uppercase font-bold block">{ann.category} • {ann.date}</span>
+                  <h5 className="text-sm font-bold text-white uppercase truncate">{ann.title}</h5>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    deleteAnnouncement(ann.id);
+                    notifySuccess(`Announcement "${ann.title}" removed.`);
+                  }}
+                  className="p-1.5 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600/30 shrink-0"
+                  title="Delete Announcement"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -1112,9 +1258,7 @@ export const AdminPanel: React.FC = () => {
                     className="w-full px-4 py-2.5 rounded-xl bg-[#0b1324] border border-white/10 text-white text-sm"
                   >
                     <option value="Screenings">Screenings (Matchday nights)</option>
-                    <option value="Members">Members (Culers & Soci)</option>
-                    <option value="Team Members">Team Members (Core Leadership)</option>
-                    <option value="Football Team">Football Team (FCB BLR 7v7 squad)</option>
+                    <option value="Matchdays">Matchdays (Crowd & celebrations)</option>
                   </select>
                 </div>
               </div>
@@ -1138,6 +1282,28 @@ export const AdminPanel: React.FC = () => {
                 Upload Photo to Gallery
               </button>
             </form>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {gallery.map((g) => (
+              <div key={g.id} className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                <img src={g.imageUrl} alt={g.title} className="w-full h-28 object-cover rounded-xl" />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-white truncate">{g.title}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      deleteGalleryItem(g.id);
+                      notifySuccess(`Gallery photo "${g.title}" removed.`);
+                    }}
+                    className="p-1.5 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600/30 shrink-0"
+                    title="Delete Photo"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -1224,6 +1390,32 @@ export const AdminPanel: React.FC = () => {
               </button>
             </form>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {coreMembers.map((cm) => (
+              <div key={cm.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                <div className="flex items-center space-x-3 min-w-0">
+                  <img src={cm.imageUrl} alt={cm.name} className="w-11 h-11 rounded-xl object-cover border border-[#EDBB00]/40 shrink-0" />
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono text-[#EDBB00] uppercase font-bold block truncate">{cm.department}</span>
+                    <h5 className="text-sm font-bold text-white uppercase truncate">{cm.name}</h5>
+                    <p className="text-[11px] text-gray-400 truncate">{cm.role}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    deleteCoreMember(cm.id);
+                    notifySuccess(`Team member "${cm.name}" removed.`);
+                  }}
+                  className="p-1.5 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600/30 shrink-0"
+                  title="Delete Team Member"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -1308,6 +1500,29 @@ export const AdminPanel: React.FC = () => {
                 Create Turf Session
               </button>
             </form>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {turfEvents.map((tf) => (
+              <div key={tf.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono text-[#EDBB00] uppercase font-bold block">{tf.format} • {tf.date}</span>
+                  <h5 className="text-sm font-bold text-white uppercase truncate">{tf.title}</h5>
+                  <p className="text-xs text-gray-400 truncate">{tf.venue}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    deleteTurfEvent(tf.id);
+                    notifySuccess(`Turf session "${tf.title}" removed.`);
+                  }}
+                  className="p-1.5 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600/30 shrink-0"
+                  title="Delete Turf Session"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       )}

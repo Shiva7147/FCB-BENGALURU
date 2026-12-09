@@ -9,7 +9,7 @@ export const Gallery: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const categories = ['All', 'Screenings', 'Members', 'Team Members', 'Football Team'];
+  const categories = ['All', 'Screenings', 'Matchdays'];
 
   const filteredItems = gallery.filter(item =>
     selectedCategory === 'All' ? true : item.category === selectedCategory

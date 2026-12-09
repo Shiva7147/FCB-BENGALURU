@@ -63,7 +63,7 @@ export const About: React.FC = () => {
           </p>
 
           <p className="text-sm text-gray-300 leading-relaxed font-sans">
-            Word spread the way it always does when something feels real. A message here, a forward there. The circle grew. The chants got louder. The venues got bigger. Four years later, 500+ voices shook a room on a Clásico night in Bengaluru. We've been featured on La Liga's official Instagram and covered in Catalan press. We've hosted 30+ events — screenings, meetups, 5-a-side tournaments, and galas — and built a community of 1,500+ Culers across the city.
+            Word spread the way it always does when something feels real. A message here, a forward there. The circle grew. The chants got louder. The venues got bigger. {new Date().getFullYear() - 2021} years later, 500+ voices shook a room on a Clásico night in Bengaluru. We've been featured on La Liga's official Instagram and covered in Catalan press. We've hosted 100+ events — screenings, meetups, 5-a-side tournaments, and galas — and built a thriving community of 10,000+ Culers and 150+ official members across the city.
           </p>
 
           <p className="text-sm text-gray-200 font-serif italic border-l-2 border-[#EDBB00] pl-3">

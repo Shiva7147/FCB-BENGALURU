@@ -2,14 +2,18 @@ import React, { useState } from 'react';
 import { SectionHeader } from '../components/SectionHeader';
 import { ImageWithFallback } from '../components/PosterFallback';
 import { useAdmin } from '../context/AdminContext';
-import { Calendar, Clock, MapPin, Ticket, Trophy, Info, ExternalLink } from 'lucide-react';
+import { Calendar, Clock, MapPin, Ticket, Trophy, Info, ExternalLink, FolderOpen, Images } from 'lucide-react';
 import { YoutubeIcon } from '../components/SocialIcons';
+import { extractDriveFolderId } from '../lib/store';
 
 import { ScreeningHubPlanner } from '../components/ScreeningHubPlanner';
 
 export const Screenings: React.FC = () => {
-  const { screenings } = useAdmin();
+  const { screenings, screeningMedia } = useAdmin();
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'past'>('upcoming');
+  const [showDriveEmbed, setShowDriveEmbed] = useState(false);
+
+  const driveFolderId = extractDriveFolderId(screeningMedia.driveFolderUrl);
 
   const filteredScreenings = screenings.filter(sc => {
     if (filter === 'upcoming') return sc.isUpcoming;
@@ -28,6 +32,76 @@ export const Screenings: React.FC = () => {
 
       {/* Screening Hub Route Planner */}
       <ScreeningHubPlanner />
+
+      {/* Screening Photos Scroller & Google Drive Archive */}
+      <section className="glass-panel-gold rounded-3xl p-6 sm:p-8 border border-[#EDBB00]/40 text-left space-y-6 shadow-2xl overflow-hidden">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div>
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#004D98]/50 text-[#EDBB00] text-[10px] font-black uppercase tracking-widest mb-1">
+              <Images className="w-3.5 h-3.5" />
+              <span>LIVE SCREENING GALLERY SCROLLER</span>
+            </div>
+            <h3 className="text-2xl font-black text-white uppercase tracking-tight">
+              Matchday Screening Moments
+            </h3>
+            <p className="text-xs text-gray-300">
+              Photos synced from our official FCB Bengaluru screening archive.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {driveFolderId && (
+              <button
+                type="button"
+                onClick={() => setShowDriveEmbed(prev => !prev)}
+                className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all"
+              >
+                {showDriveEmbed ? 'Show Photo Scroller' : 'Browse Drive Folder'}
+              </button>
+            )}
+            {screeningMedia.driveFolderUrl && (
+              <a
+                href={screeningMedia.driveFolderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] font-extrabold text-xs uppercase tracking-wider flex items-center space-x-1.5 hover:brightness-110 transition-all shadow-lg"
+              >
+                <FolderOpen className="w-3.5 h-3.5" />
+                <span>Open Drive Album</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {showDriveEmbed && driveFolderId ? (
+          <div className="rounded-2xl overflow-hidden border border-white/15 bg-black/40">
+            <iframe
+              src={`https://drive.google.com/embeddedfolderview?id=${driveFolderId}#grid`}
+              title="FCB Bengaluru Screening Photos Google Drive"
+              className="w-full h-[420px] bg-white/95"
+            />
+          </div>
+        ) : (
+          <div className="overflow-hidden relative py-1">
+            <div className="animate-marquee flex space-x-4 w-max">
+              {[...screeningMedia.scrollerImages, ...screeningMedia.scrollerImages].map((imgUrl, idx) => (
+                <div
+                  key={idx}
+                  className="w-72 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-black/40 shrink-0 shadow-lg"
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`FCB Bengaluru Screening Moment ${idx + 1}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* Filter Tabs */}
       <div className="flex items-center justify-center space-x-2">

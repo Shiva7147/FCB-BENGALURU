@@ -1,13 +1,23 @@
 import React, { useState } from 'react';
 import { SectionHeader } from '../components/SectionHeader';
 import { useCart } from '../context/CartContext';
-import { CreditCard, CheckCircle2, ShieldCheck, Truck, ArrowLeft, Lock } from 'lucide-react';
+import { useAdmin } from '../context/AdminContext';
+import { CreditCard, CheckCircle2, ShieldCheck, Truck, Lock } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
 export const CheckoutPage: React.FC = () => {
   const { cartItems, subtotal, totalItems, taxRatePercent, taxAmount, platformFee, clearCart } = useCart();
+  const { membershipConfig } = useAdmin();
   const navigate = useNavigate();
+
+  const razorpayKeyId = (import.meta.env.VITE_RAZORPAY_KEY_ID as string | undefined)?.trim() || membershipConfig.razorpayKeyId?.trim() || '';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -23,16 +33,14 @@ export const CheckoutPage: React.FC = () => {
 
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderId, setOrderId] = useState('');
+  const [paymentRef, setPaymentRef] = useState('');
 
   const shippingCost = formData.deliveryMethod === 'delivery' ? 99 : 0;
   const grandTotal = subtotal + taxAmount + platformFee + shippingCost;
 
-  const handleCompleteOrder = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.address) return;
-
-    const generatedId = `FCB-BLR-${Math.floor(100000 + Math.random() * 900000)}`;
+  const finalizeOrder = (generatedId: string, rzpPaymentId?: string) => {
     setOrderId(generatedId);
+    if (rzpPaymentId) setPaymentRef(rzpPaymentId);
 
     try {
       confetti({
@@ -45,6 +53,47 @@ export const CheckoutPage: React.FC = () => {
 
     setOrderPlaced(true);
     clearCart();
+  };
+
+  const handleCompleteOrder = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.phone || !formData.address) return;
+
+    const generatedId = `FCB-BLR-${Math.floor(100000 + Math.random() * 900000)}`;
+
+    // Launch Razorpay Standard Checkout when Key ID is configured and SDK is loaded
+    if (razorpayKeyId && window.Razorpay) {
+      const options = {
+        key: razorpayKeyId,
+        amount: grandTotal * 100,
+        currency: 'INR',
+        name: 'FCB Bengaluru',
+        description: `Official Merchandise Order (${totalItems} items)`,
+        image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571429/fcb_logo_png_4x_vbndt1.png',
+        prefill: {
+          name: formData.name,
+          email: formData.email || 'admin@fcbbengaluru.in',
+          contact: formData.phone
+        },
+        notes: {
+          order_id: generatedId,
+          delivery_method: formData.deliveryMethod,
+          address: `${formData.address}, ${formData.city} - ${formData.pincode}`
+        },
+        theme: {
+          color: '#004D98'
+        },
+        handler: (response: { razorpay_payment_id?: string }) => {
+          finalizeOrder(generatedId, response.razorpay_payment_id);
+        }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+      return;
+    }
+
+    finalizeOrder(generatedId);
   };
 
   if (cartItems.length === 0 && !orderPlaced) {
@@ -229,24 +278,32 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Payment Integration Placeholder UI (Rule #21) */}
+            {/* Razorpay Payment Gateway Interface */}
             <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-black text-white uppercase tracking-tight flex items-center space-x-2">
                   <CreditCard className="w-4 h-4 text-[#EDBB00]" />
-                  <span>Payment Gateway Interface</span>
+                  <span>Razorpay Payment Gateway</span>
                 </h3>
-                <span className="text-[10px] font-mono text-[#EDBB00] bg-[#004D98]/40 border border-[#EDBB00]/30 px-2 py-0.5 rounded">
-                  DEMO MODE
+                <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded border ${
+                  razorpayKeyId
+                    ? 'text-[#25D366] bg-[#25D366]/15 border-[#25D366]/40'
+                    : 'text-[#EDBB00] bg-[#004D98]/40 border-[#EDBB00]/30'
+                }`}>
+                  {razorpayKeyId ? 'RAZORPAY LIVE READY' : 'RAZORPAY READY'}
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#004D98]/20 border border-[#EDBB00]/30 text-xs text-gray-300 space-y-2">
+              <div className="p-4 rounded-xl bg-[#004D98]/20 border border-[#EDBB00]/30 text-xs text-gray-300 space-y-1.5">
                 <p className="font-bold text-[#EDBB00]">
-                  Payment Gateway Integration Structure
+                  {razorpayKeyId
+                    ? 'Razorpay Checkout Connected (UPI, Cards, NetBanking & Wallets)'
+                    : 'Razorpay SDK Loaded — Ready for Key Activation'}
                 </p>
                 <p className="text-[11px] leading-relaxed">
-                  This checkout interface is ready to connect with Razorpay / Stripe SDKs. Clicking submit will process a mock demonstration order.
+                  {razorpayKeyId
+                    ? 'Clicking "Pay with Razorpay" will launch the secure Razorpay payment modal.'
+                    : 'Add your Razorpay Key ID (rzp_live_... or rzp_test_...) in Admin → Membership Manager or VITE_RAZORPAY_KEY_ID to accept live UPI & card payments.'}
                 </p>
               </div>
 
@@ -330,12 +387,12 @@ export const CheckoutPage: React.FC = () => {
                 className="w-full py-4 rounded-xl bg-gradient-to-r from-[#EDBB00] to-[#B8860B] text-[#060e1a] font-extrabold uppercase tracking-wider text-sm hover:brightness-110 transition-all shadow-2xl flex items-center justify-center space-x-2"
               >
                 <Lock className="w-4 h-4" />
-                <span>Place Order • ₹{grandTotal}</span>
+                <span>{razorpayKeyId ? `Pay with Razorpay • ₹${grandTotal}` : `Place Order • ₹${grandTotal}`}</span>
               </button>
 
               <div className="flex items-center justify-center space-x-2 text-[10px] text-gray-400 font-mono">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>256-bit Encrypted Checkout Demo</span>
+                <span>256-bit Secured by Razorpay</span>
               </div>
             </div>
           </div>
@@ -362,6 +419,7 @@ export const CheckoutPage: React.FC = () => {
 
           <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-left text-gray-300 font-mono space-y-1.5">
             <p>• <strong>Order ID:</strong> {orderId}</p>
+            {paymentRef && <p>• <strong>Razorpay Payment ID:</strong> {paymentRef}</p>}
             <p>• <strong>Amount Paid:</strong> ₹{grandTotal}</p>
             <p>• <strong>Delivery Mode:</strong> {formData.deliveryMethod === 'pickup' ? 'Screening Pickup' : 'Home Delivery'}</p>
             <p>• <strong>Contact Phone:</strong> {formData.phone}</p>

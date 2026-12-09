@@ -10,7 +10,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '8:30 PM IST (Gates open 7:30 PM)',
     venue: 'Underdoggs Sports Bar & Grill, Indiranagar',
     venueAddress: '100 Feet Rd, Indiranagar, Bengaluru, Karnataka 560038',
-    poster: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+    poster: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
     description: 'The ultimate El Clásico screening experience in Namma Bengaluru! Huge screens, quad stereo surround, chant leaders, stadium lighting, merchandise stalls and exclusive Culé giveaways.',
     isUpcoming: true,
     entryFee: '₹250 (Includes ₹150 cover redeemable on F&B)',
@@ -80,7 +80,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
     description: 'RSVP slots for the biggest match night of the season at Indiranagar are live. Early bird passes include limited edition Bengaluru Culés sticker packs.',
     date: 'August 18, 2026',
     category: 'Match',
-    image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80',
     ctaText: 'RSVP For Screening',
     ctaLink: '/screenings',
     isUrgent: true
@@ -121,32 +121,32 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     id: 'gal-1',
     title: 'El Clásico Screening Victory',
     category: 'Screenings',
-    imageUrl: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
     caption: 'Over 500 Bengaluru Culés erupt in celebration at Indiranagar during the 90th minute winner!',
     date: 'April 2026'
   },
   {
     id: 'gal-2',
-    title: 'Sunday Morning Tiki-Taka Turf Battle',
-    category: 'Football Team',
+    title: 'Matchday Crowd Under The Lights',
+    category: 'Matchdays',
     imageUrl: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80',
-    caption: 'FCB Bengaluru 7v7 squad taking the pitch at TurfPark Koramangala.',
+    caption: 'Bengaluru Culés gathered for matchday kickoff with scarves raised high.',
     date: 'July 2026'
   },
   {
     id: 'gal-3',
-    title: 'Chant Atmosphere & Member Gatherings',
-    category: 'Members',
+    title: 'Chant Atmosphere & Pre-Match Huddle',
+    category: 'Matchdays',
     imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
     caption: 'Bengaluru Culés arm-in-arm chanting Cant del Barça before kickoff under stadium lights.',
     date: 'March 2026'
   },
   {
     id: 'gal-4',
-    title: 'Core Leadership & Working Committee',
-    category: 'Team Members',
+    title: 'Copa del Rey Final Watch Party',
+    category: 'Screenings',
     imageUrl: 'https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=1200&q=80',
-    caption: 'The organizers behind FCB Bengaluru planning matchday screenings and galas.',
+    caption: 'Unforgettable cup final screening atmosphere in Koramangala.',
     date: 'January 2026'
   },
   {
@@ -159,10 +159,10 @@ export const INITIAL_GALLERY: GalleryItem[] = [
   },
   {
     id: 'gal-6',
-    title: 'Weekend Fan Cup Champions',
-    category: 'Football Team',
+    title: 'Matchday Celebration & Flag Parade',
+    category: 'Matchdays',
     imageUrl: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=80',
-    caption: 'FCB Bengaluru 5-a-side team lifting the Inter-Fan Club Tournament trophy!',
+    caption: 'Blaugrana flags waving across Indiranagar after a massive Barça victory.',
     date: 'February 2026'
   }
 ];
@@ -241,7 +241,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     category: 'Global',
     description: '3,000+ football lovers brought together for the grand final screening in Bengaluru — unmatched atmosphere in the city.',
     trophiesCount: 3000,
-    imageUrl: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'ach-02',
@@ -259,7 +259,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     category: 'European',
     description: 'From Wembley 1992 Koeman free-kick to Berlin 2015 treble coronation, European football dominance.',
     trophiesCount: 5,
-    imageUrl: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'ach-2',
@@ -313,38 +313,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     sizes: ['One size (160cm × 20cm)'],
     inStock: true,
     badge: 'OFFICIAL MERCH'
-  },
-  {
-    id: 'prod-2',
-    name: 'FCB Supporters Club Bengaluru Matchday T-Shirt',
-    price: 899,
-    description: 'Lightweight performance dry-fit cotton tee in deep navy with gold metallic crest emblem.',
-    imageUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80',
-    category: 'Apparel',
-    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    inStock: true,
-    badge: 'OFFICIAL KIT'
-  },
-  {
-    id: 'prod-3',
-    name: 'Barça Bengaluru Supporters Snapback Cap',
-    price: 549,
-    description: 'Structured 6-panel navy cap with gold embroidered FCB emblem and Senyera flag strip.',
-    imageUrl: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80',
-    category: 'Accessories',
-    sizes: ['Adjustable'],
-    inStock: true
-  },
-  {
-    id: 'prod-4',
-    name: 'Official Supporters Club Matchday Jersey',
-    price: 1299,
-    description: 'Authentic Blaugrana vertical stripes jersey with Bengaluru Culés gold arm badge and breathable mesh panels.',
-    imageUrl: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=80',
-    category: 'Apparel',
-    sizes: ['S', 'M', 'L', 'XL'],
-    inStock: true,
-    badge: 'NEW RELEASE'
   }
 ];
 
@@ -355,7 +323,7 @@ export const INITIAL_CORE_MEMBERS: CoreMember[] = [
     role: 'Founder',
     department: 'Core Team',
     bio: 'Founder of FCB Bengaluru. Instrumental in establishing the supporters club in 2021 and driving official partnerships, brand strategy, and fan community growth across India.',
-    imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
     favoritePlayer: 'Lionel Messi',
     socials: {
       instagram: 'https://www.instagram.com/fcbbengaluru',
