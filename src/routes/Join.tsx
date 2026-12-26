@@ -298,7 +298,7 @@ export const Join: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-3">
             <div className="h-44 rounded-2xl overflow-hidden border border-white/10">
-              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/kcucfn9dszn85jerhczz.jpg" alt="Screening atmosphere" className="w-full h-full object-cover" />
+              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg" alt="Screening atmosphere" className="w-full h-full object-cover" />
             </div>
             <h4 className="text-base font-black text-white uppercase">Front-Row Screening Passes</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Priority venue entry, reserved front-row seats, and discounted cover charges at Indiranagar & Koramangala hubs.</p>
@@ -314,7 +314,7 @@ export const Join: React.FC = () => {
 
           <div className="space-y-3">
             <div className="h-44 rounded-2xl overflow-hidden border border-white/10">
-              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/bgaabd1rjgknffwrdrd0.jpg" alt="Annual Gala" className="w-full h-full object-cover" />
+              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290448/lm39ey61qkxtpwhm01qa.jpg" alt="Annual Gala" className="w-full h-full object-cover" />
             </div>
             <h4 className="text-base font-black text-white uppercase">Annual Galas & BBQ Meetups</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Celebrate trophyless or treble seasons together at annual fan galas, AGM discussions, and community dinners.</p>

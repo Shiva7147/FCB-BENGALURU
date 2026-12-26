@@ -10,7 +10,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Indiranagar Sports Arena',
       date: '500+ Culés Attended',
       highlights: '90th-Minute Winner, Pyro Celebrations, Chants echoing across 100ft Road.',
-      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/gxczy5mlndisi3subkyv.jpg',
+      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290445/feereym7z8xlchfkgxid.jpg',
       tag: 'RECORD BREAKING'
     },
     {
@@ -19,7 +19,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Koramangala Social',
       date: '420 Culés Attended',
       highlights: 'Trophy celebrations, live DJ, free goodie packs, and non-stop Cant del Barça chant.',
-      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/wftkfgcvmid3qqyrt9hw.jpg',
+      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/skx4wbmv6byfsuoi7ix9.jpg',
       tag: 'CUP FINAL'
     },
     {
@@ -28,7 +28,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Church Street Pub',
       date: '350+ Culés Attended',
       highlights: 'Midnight screening with wall-to-wall crowds, quad audio sound, and late-night post-match street celebrations.',
-      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/qxafzmhnl2n513sfjwoz.jpg',
+      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/lxtxwhn1kohlvhb3oxca.jpg',
       tag: 'UCL NIGHT'
     }
   ];

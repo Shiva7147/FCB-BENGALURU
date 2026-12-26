@@ -53,7 +53,7 @@ interface AdminContextType {
 
 const STORAGE_KEYS = {
   ANNOUNCEMENTS: 'fcb_bengaluru_announcements_v2',
-  GALLERY: 'fcb_bengaluru_gallery_v5',
+  GALLERY: 'fcb_bengaluru_gallery_v6',
   CORE_MEMBERS: 'fcb_bengaluru_core_members_v3',
   TURF_EVENTS: 'fcb_bengaluru_turf_events_v2'
 };

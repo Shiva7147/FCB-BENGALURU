@@ -10,7 +10,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '8:30 PM IST (Gates open 7:30 PM)',
     venue: 'Underdoggs Sports Bar & Grill, Indiranagar',
     venueAddress: '100 Feet Rd, Indiranagar, Bengaluru, Karnataka 560038',
-    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290450/scz7yoimlxwswvjktnmb.jpg',
     description: 'The ultimate El Clásico screening experience in Namma Bengaluru! Huge screens, quad stereo surround, chant leaders, stadium lighting, merchandise stalls and exclusive Culé giveaways.',
     isUpcoming: true,
     entryFee: '₹250 (Includes ₹150 cover redeemable on F&B)',
@@ -28,7 +28,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '12:30 AM IST (Midnight Screening)',
     venue: 'Doff Pub & Lounge, Koramangala',
     venueAddress: '80 Feet Rd, Koramangala 4th Block, Bengaluru 560034',
-    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/ldmgsgnpqqplvasextek.jpg',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/c7cyjp4njgm72k7crnio.jpg',
     description: 'Champions League night under the lights! Midnight screening for the die-hard Culés in Bangalore. High energy, collective chants and special Blaugrana mocktails.',
     isUpcoming: true,
     entryFee: '₹200 (Includes welcome drink)',
@@ -64,7 +64,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '11:30 PM IST',
     venue: 'Koramangala Social, Bengaluru',
     venueAddress: 'Koramangala 7th Block, Bengaluru',
-    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/c7cyjp4njgm72k7crnio.jpg',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/jpoogrqwqy0ztebhisun.jpg',
     description: 'Cup Final screening! 400+ Culés sang Cant del Barça as we lifted the trophy in thrilling fashion.',
     isUpcoming: false,
     entryFee: '₹200',
@@ -118,196 +118,436 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
 
 export const INITIAL_GALLERY: GalleryItem[] = [
   {
-    id: 'gal-1',
-    title: 'Barça Screening Night — Full House',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg',
-    caption: 'Bengaluru Culés packed together under the lights cheering every pass and goal.',
-    date: 'Season 2026'
+    "id": "gal-1",
+    "title": "FCB Bengaluru Screening #1",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/anwp49atacomxqvj0csu.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-2',
-    title: 'Matchday Crowd Celebration',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/ldmgsgnpqqplvasextek.jpg',
-    caption: 'Blaugrana scarves raised high in Indiranagar as Barça find the back of the net.',
-    date: 'Season 2026'
+    "id": "gal-2",
+    "title": "FCB Bengaluru Screening #2",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/c7cyjp4njgm72k7crnio.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-3',
-    title: 'Betis Matchday Screening',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/gxczy5mlndisi3subkyv.jpg',
-    caption: 'Chants echoing across the venue during our Real Betis La Liga watch party.',
-    date: 'Season 2026'
+    "id": "gal-3",
+    "title": "FCB Bengaluru Screening #3",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/skx4wbmv6byfsuoi7ix9.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-4',
-    title: 'Copa del Rey Matchday Atmosphere',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/wftkfgcvmid3qqyrt9hw.jpg',
-    caption: 'Electric knockout-night atmosphere with 300+ Bengaluru Culés.',
-    date: 'Season 2026'
+    "id": "gal-4",
+    "title": "FCB Bengaluru Screening #4",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-5',
-    title: 'Valencia Matchday Watch Party',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/qxafzmhnl2n513sfjwoz.jpg',
-    caption: 'Pre-match huddle, jerseys on, and Cant del Barça before kickoff.',
-    date: 'Season 2026'
+    "id": "gal-5",
+    "title": "FCB Bengaluru Screening #5",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290445/feereym7z8xlchfkgxid.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-6',
-    title: 'Atlético Madrid Screening Roar',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/kcucfn9dszn85jerhczz.jpg',
-    caption: 'Hands in the air after a massive Barça goal in Bengaluru.',
-    date: 'Season 2026'
+    "id": "gal-6",
+    "title": "FCB Bengaluru Screening #6",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/y4tebycfhsc7rqfzjwid.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-7',
-    title: 'Culés Together at Koramangala',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/uiu0i1utjr6lpnlxvipl.jpg',
-    caption: 'Friends, jerseys, and unmistakable Blaugrana spirit across the room.',
-    date: 'Season 2026'
+    "id": "gal-7",
+    "title": "FCB Bengaluru Screening #7",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/sop8nu41t5eaejbvysnb.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-8',
-    title: 'Full-Time Screening Euphoria',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/bgaabd1rjgknffwrdrd0.jpg',
-    caption: 'Celebrating three points together until the final whistle.',
-    date: 'Season 2026'
+    "id": "gal-8",
+    "title": "FCB Bengaluru Screening #8",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/uxvhweiprwy6kb9j1yeo.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-9',
-    title: 'Big Screen Matchday Setup',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/b6udbrjukviy3uz6dt5j.jpg',
-    caption: 'Standing room only as Bengaluru Culés lock in for kickoff.',
-    date: 'Season 2026'
+    "id": "gal-9",
+    "title": "FCB Bengaluru Screening #9",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290448/lm39ey61qkxtpwhm01qa.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-10',
-    title: 'Matchday Flags & Chants',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/lxtxwhn1kohlvhb3oxca.jpg',
-    caption: 'Waving the Blaugrana colours loud and proud in Namma Bengaluru.',
-    date: 'Season 2026'
+    "id": "gal-10",
+    "title": "FCB Bengaluru Screening #10",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/jpoogrqwqy0ztebhisun.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-11',
-    title: 'Halftime Banter & Community',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/crnzegmqk1m6e4jygypk.jpg',
-    caption: 'Breaking down first-half tactics with fellow Bengaluru supporters.',
-    date: 'Season 2026'
+    "id": "gal-11",
+    "title": "FCB Bengaluru Screening #11",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/kcucfn9dszn85jerhczz.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-12',
-    title: 'Indiranagar Watch Party Crowd',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/anwp49atacomxqvj0csu.jpg',
-    caption: 'Hundreds of Culés turning Bengaluru into Spotify Camp Nou.',
-    date: 'Season 2026'
+    "id": "gal-12",
+    "title": "FCB Bengaluru Screening #12",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/uiu0i1utjr6lpnlxvipl.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-13',
-    title: 'Cup Tie Screening Energy',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/c7cyjp4njgm72k7crnio.jpg',
-    caption: 'Tension, chants, and pure passion from kickoff to full time.',
-    date: 'Season 2026'
+    "id": "gal-13",
+    "title": "FCB Bengaluru Screening #13",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/bgaabd1rjgknffwrdrd0.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-14',
-    title: 'Post-Match Group Celebration',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/skx4wbmv6byfsuoi7ix9.jpg',
-    caption: 'Smiling faces after another unforgettable Barça screening night.',
-    date: 'Season 2026'
+    "id": "gal-14",
+    "title": "FCB Bengaluru Screening #14",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/b6udbrjukviy3uz6dt5j.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-15',
-    title: 'La Liga Screening Night',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg',
-    caption: 'Chants, claps, and Blaugrana pride filling every corner.',
-    date: 'Season 2026'
+    "id": "gal-15",
+    "title": "FCB Bengaluru Screening #15",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/lxtxwhn1kohlvhb3oxca.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-16',
-    title: 'Matchday Family Photo',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290445/feereym7z8xlchfkgxid.jpg',
-    caption: 'Not just a fan club — a Bengaluru Barça family.',
-    date: 'Season 2026'
+    "id": "gal-16",
+    "title": "FCB Bengaluru Screening #16",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/crnzegmqk1m6e4jygypk.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-17',
-    title: 'Midnight Kickoff Atmosphere',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/y4tebycfhsc7rqfzjwid.jpg',
-    caption: 'No matter the kickoff hour, Bengaluru Culés always show up.',
-    date: 'Season 2026'
+    "id": "gal-17",
+    "title": "FCB Bengaluru Screening #17",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290450/scz7yoimlxwswvjktnmb.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-18',
-    title: 'Goal Reaction Under The Lights',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/sop8nu41t5eaejbvysnb.jpg',
-    caption: 'Pure unfiltered joy when the ball hits the back of the net.',
-    date: 'Season 2026'
+    "id": "gal-18",
+    "title": "FCB Bengaluru Screening #18",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290461/dqnh6jbkuejb1rim7hsc.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-19',
-    title: 'Supporters Club Watch Party',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/uxvhweiprwy6kb9j1yeo.jpg',
-    caption: 'Packed tables and loud chants throughout all 90 minutes.',
-    date: 'Season 2026'
+    "id": "gal-19",
+    "title": "FCB Bengaluru Screening #19",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290454/fytiw1sjdzjx2n3mslwr.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-20',
-    title: 'Blaugrana Banner & Crowd',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290448/lm39ey61qkxtpwhm01qa.jpg',
-    caption: 'Més Que Un Club alive in the heart of India’s garden city.',
-    date: 'Season 2026'
+    "id": "gal-20",
+    "title": "FCB Bengaluru Screening #20",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290454/lbqquxl8vkmuznqi0lbd.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-21',
-    title: 'Screening Night Highlights',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/jpoogrqwqy0ztebhisun.jpg',
-    caption: 'Another memorable night with the FCB Bengaluru community.',
-    date: 'Season 2026'
+    "id": "gal-21",
+    "title": "FCB Bengaluru Screening #21",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290456/b4sx8ljjufnesplvtug3.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-22',
-    title: 'Valencia Screening Roar',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290455/c5aauqrvcsizrdcy6o0z.jpg',
-    caption: 'Full-throated support from the first whistle to the last.',
-    date: 'Season 2026'
+    "id": "gal-22",
+    "title": "FCB Bengaluru Screening #22",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290455/dv3ullyar0dmn91togqy.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-23',
-    title: 'Culés Matchday Brotherhood',
-    category: 'Matchdays',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/the7vibuejfsrrwhmdeg.jpg',
-    caption: 'Sharing every high and low together as one club.',
-    date: 'Season 2026'
+    "id": "gal-23",
+    "title": "FCB Bengaluru Screening #23",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290455/c5aauqrvcsizrdcy6o0z.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   },
   {
-    id: 'gal-24',
-    title: 'Visca El Barça • Bengaluru',
-    category: 'Screenings',
-    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/uoowr6sn3mpxdyyc0q1l.jpg',
-    caption: 'Closing out another unforgettable screening night in Bengaluru.',
-    date: 'Season 2026'
+    "id": "gal-24",
+    "title": "FCB Bengaluru Screening #24",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/the7vibuejfsrrwhmdeg.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-25",
+    "title": "FCB Bengaluru Screening #25",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290464/embunqgnmj0ak0tafjs2.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-26",
+    "title": "FCB Bengaluru Screening #26",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290464/xsg9reqcbs6sup0g1cdc.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-27",
+    "title": "FCB Bengaluru Screening #27",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/mrgbij7vb7gpj3i5cggc.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-28",
+    "title": "FCB Bengaluru Screening #28",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/uoowr6sn3mpxdyyc0q1l.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-29",
+    "title": "FCB Bengaluru Screening #29",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/qyfzguqrjcjw8nmwlvtu.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-30",
+    "title": "FCB Bengaluru Screening #30",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-31",
+    "title": "FCB Bengaluru Screening #31",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/ldmgsgnpqqplvasextek.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-32",
+    "title": "FCB Bengaluru Screening #32",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/gxczy5mlndisi3subkyv.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-33",
+    "title": "FCB Bengaluru Screening #33",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/smupfuxm4s7zvrwlj3la.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-34",
+    "title": "FCB Bengaluru Screening #34",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/bdp38p9kmgjdk3p6qumi.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-35",
+    "title": "FCB Bengaluru Screening #35",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/lhd8omjjr2wtmmjayl79.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-36",
+    "title": "FCB Bengaluru Screening #36",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290438/mezvxmvcnbggux6f9atc.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-37",
+    "title": "FCB Bengaluru Screening #37",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/kqfdn4ytk5c8exqm7q2c.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-38",
+    "title": "FCB Bengaluru Screening #38",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/wftkfgcvmid3qqyrt9hw.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-39",
+    "title": "FCB Bengaluru Screening #39",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/qxafzmhnl2n513sfjwoz.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-40",
+    "title": "FCB Bengaluru Screening #40",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/krf8iokgagdua0hnguo2.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-41",
+    "title": "FCB Bengaluru Screening #41",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/sko3ilv6gtfzqzc3zai5.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-42",
+    "title": "FCB Bengaluru Screening #42",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290440/miwl0om2rn56h1agddcw.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-43",
+    "title": "FCB Bengaluru Screening #43",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290440/ocbxyxahxuwpkjzwqea0.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-44",
+    "title": "FCB Bengaluru Screening #44",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290440/qaodlntjltwwpckj9ugd.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-45",
+    "title": "FCB Bengaluru Screening #45",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290440/n9xdkr9mksftmxqufgwy.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-46",
+    "title": "FCB Bengaluru Screening #46",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290440/iddnefs8sfrx4vsu5jmo.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-47",
+    "title": "FCB Bengaluru Screening #47",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290440/s4no8lprxjk4kz12rmdx.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-48",
+    "title": "FCB Bengaluru Screening #48",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290447/djjrsfule7euma2irwdu.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-49",
+    "title": "FCB Bengaluru Screening #49",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290447/omjbfsqmgilmkitkbji0.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-50",
+    "title": "FCB Bengaluru Screening #50",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290449/feo2ziqusqvatbcsnnix.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-51",
+    "title": "FCB Bengaluru Screening #51",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290450/qcjrioyiz7nfv0h4zhbt.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-52",
+    "title": "FCB Bengaluru Screening #52",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290452/ulfp1srhuufjicorb58r.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-53",
+    "title": "FCB Bengaluru Screening #53",
+    "category": "Screenings",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290452/yqsrprmnq1k9p748lpqa.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
+  },
+  {
+    "id": "gal-54",
+    "title": "FCB Bengaluru Screening #54",
+    "category": "Matchdays",
+    "imageUrl": "https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290453/oega0q0ph9ywfdgw5ckv.jpg",
+    "caption": "FCB Bengaluru Matchday & Screening Moment",
+    "date": "2026"
   }
 ];
 

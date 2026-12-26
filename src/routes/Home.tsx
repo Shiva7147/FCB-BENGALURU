@@ -10,7 +10,26 @@ import { useAdmin } from '../context/AdminContext';
 import { Screening } from '../types';
 import { Ticket, ExternalLink } from 'lucide-react';
 
-const HERO_SCREENING_IMG = 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/anwp49atacomxqvj0csu.jpg';
+const HERO_SCREENING_IMG = 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg';
+
+const OUR_NIGHTS_IMAGES = [
+  {
+    src: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/y4tebycfhsc7rqfzjwid.jpg',
+    alt: 'Midnight Kickoff Atmosphere — FCB Bengaluru'
+  },
+  {
+    src: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/sop8nu41t5eaejbvysnb.jpg',
+    alt: 'Match Day Goal Reaction Under The Lights'
+  },
+  {
+    src: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/kcucfn9dszn85jerhczz.jpg',
+    alt: 'Atlético Madrid Screening — Full House'
+  },
+  {
+    src: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/uxvhweiprwy6kb9j1yeo.jpg',
+    alt: 'FCB Bengaluru & FC Barcelona Scarves Raised'
+  }
+];
 
 export const Home: React.FC = () => {
   const { screenings, announcements, gallery, coreMembers } = useAdmin();
@@ -260,16 +279,16 @@ export const Home: React.FC = () => {
         {/* Asymmetric Editorial Photo Wall */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           <div className="md:col-span-8 h-80 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[0]?.imageUrl || HERO_SCREENING_IMG} alt="Matchday screening crowd" className="w-full h-full object-cover" />
+            <img src={OUR_NIGHTS_IMAGES[0].src} alt={OUR_NIGHTS_IMAGES[0].alt} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </div>
           <div className="md:col-span-4 h-80 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[1]?.imageUrl || HERO_SCREENING_IMG} alt="Chant leaders" className="w-full h-full object-cover" />
+            <img src={OUR_NIGHTS_IMAGES[1].src} alt={OUR_NIGHTS_IMAGES[1].alt} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </div>
           <div className="md:col-span-4 h-64 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[2]?.imageUrl || HERO_SCREENING_IMG} alt="Matchday celebrations" className="w-full h-full object-cover" />
+            <img src={OUR_NIGHTS_IMAGES[2].src} alt={OUR_NIGHTS_IMAGES[2].alt} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </div>
           <div className="md:col-span-8 h-64 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[3]?.imageUrl || HERO_SCREENING_IMG} alt="Bengaluru Culés meetup" className="w-full h-full object-cover" />
+            <img src={OUR_NIGHTS_IMAGES[3].src} alt={OUR_NIGHTS_IMAGES[3].alt} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
           </div>
         </div>
       </section>

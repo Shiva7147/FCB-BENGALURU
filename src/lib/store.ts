@@ -2,7 +2,7 @@ import { Screening, Product, MembershipConfig, ScreeningMediaConfig } from '../t
 import { INITIAL_SCREENINGS, INITIAL_PRODUCTS } from '../data/mockData';
 
 export const STORAGE_KEYS = {
-  SCREENINGS: 'fcb_bengaluru_screenings_v4',
+  SCREENINGS: 'fcb_bengaluru_screenings_v5',
   PRODUCTS: 'fcb_bengaluru_products_v3',
   MEMBERSHIP_CONFIG: 'fcb_bengaluru_membership_config_v2',
   SCREENING_MEDIA: 'fcb_bengaluru_screening_media_v3',
