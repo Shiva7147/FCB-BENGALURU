@@ -1,7 +1,6 @@
 import React from 'react';
-import { Flame, Play, Trophy, Users, Star, Sparkles } from 'lucide-react';
+import { Play, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heroImage from '../assets/hero_matchday.jpg';
 
 export const PastLegendaryScreenings: React.FC = () => {
   const legendaryEvents = [
@@ -11,7 +10,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Indiranagar Sports Arena',
       date: '500+ Culés Attended',
       highlights: '90th-Minute Winner, Pyro Celebrations, Chants echoing across 100ft Road.',
-      image: heroImage,
+      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/gxczy5mlndisi3subkyv.jpg',
       tag: 'RECORD BREAKING'
     },
     {
@@ -20,7 +19,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Koramangala Social',
       date: '420 Culés Attended',
       highlights: 'Trophy celebrations, live DJ, free goodie packs, and non-stop Cant del Barça chant.',
-      image: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=800&q=80',
+      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/wftkfgcvmid3qqyrt9hw.jpg',
       tag: 'CUP FINAL'
     },
     {
@@ -29,7 +28,7 @@ export const PastLegendaryScreenings: React.FC = () => {
       venue: 'Church Street Pub',
       date: '350+ Culés Attended',
       highlights: 'Midnight screening with wall-to-wall crowds, quad audio sound, and late-night post-match street celebrations.',
-      image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80',
+      image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/qxafzmhnl2n513sfjwoz.jpg',
       tag: 'UCL NIGHT'
     }
   ];

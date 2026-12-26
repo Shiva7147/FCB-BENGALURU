@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { SectionHeader } from '../components/SectionHeader';
 import { Shield, Users, Trophy, Flame, CheckCircle2, ArrowRight, Heart, Award, Star, Camera } from 'lucide-react';
 import { EmblemBadge } from '../components/EmblemBadge';
-import heroImage from '../assets/hero_matchday.jpg';
 
 export const About: React.FC = () => {
   return (
@@ -27,7 +26,7 @@ export const About: React.FC = () => {
           <div className="w-full max-w-sm rounded-2xl overflow-hidden border-2 border-[#EDBB00]/60 bg-[#071120] shadow-2xl group transition-all hover:border-[#EDBB00]">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/60">
               <img
-                src={heroImage}
+                src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg"
                 alt="FCB Bengaluru First Screening 2021"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95"
               />

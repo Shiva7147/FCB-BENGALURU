@@ -298,7 +298,7 @@ export const Join: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-3">
             <div className="h-44 rounded-2xl overflow-hidden border border-white/10">
-              <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="Screening atmosphere" className="w-full h-full object-cover" />
+              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/kcucfn9dszn85jerhczz.jpg" alt="Screening atmosphere" className="w-full h-full object-cover" />
             </div>
             <h4 className="text-base font-black text-white uppercase">Front-Row Screening Passes</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Priority venue entry, reserved front-row seats, and discounted cover charges at Indiranagar & Koramangala hubs.</p>
@@ -306,7 +306,7 @@ export const Join: React.FC = () => {
 
           <div className="space-y-3">
             <div className="h-44 rounded-2xl overflow-hidden border border-white/10">
-              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Turf football" className="w-full h-full object-cover" />
+              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/uiu0i1utjr6lpnlxvipl.jpg" alt="Turf football" className="w-full h-full object-cover" />
             </div>
             <h4 className="text-base font-black text-white uppercase">Weekend 7v7 Turf Scrimmages</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Put on the Blaugrana jersey and play friendly tiki-taka football every Sunday morning with fellow members.</p>
@@ -314,7 +314,7 @@ export const Join: React.FC = () => {
 
           <div className="space-y-3">
             <div className="h-44 rounded-2xl overflow-hidden border border-white/10">
-              <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=600&q=80" alt="Annual Gala" className="w-full h-full object-cover" />
+              <img src="https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/bgaabd1rjgknffwrdrd0.jpg" alt="Annual Gala" className="w-full h-full object-cover" />
             </div>
             <h4 className="text-base font-black text-white uppercase">Annual Galas & BBQ Meetups</h4>
             <p className="text-xs text-gray-300 leading-relaxed">Celebrate trophyless or treble seasons together at annual fan galas, AGM discussions, and community dinners.</p>

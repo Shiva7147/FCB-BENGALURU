@@ -10,7 +10,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '8:30 PM IST (Gates open 7:30 PM)',
     venue: 'Underdoggs Sports Bar & Grill, Indiranagar',
     venueAddress: '100 Feet Rd, Indiranagar, Bengaluru, Karnataka 560038',
-    poster: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg',
     description: 'The ultimate El Clásico screening experience in Namma Bengaluru! Huge screens, quad stereo surround, chant leaders, stadium lighting, merchandise stalls and exclusive Culé giveaways.',
     isUpcoming: true,
     entryFee: '₹250 (Includes ₹150 cover redeemable on F&B)',
@@ -28,7 +28,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '12:30 AM IST (Midnight Screening)',
     venue: 'Doff Pub & Lounge, Koramangala',
     venueAddress: '80 Feet Rd, Koramangala 4th Block, Bengaluru 560034',
-    poster: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/ldmgsgnpqqplvasextek.jpg',
     description: 'Champions League night under the lights! Midnight screening for the die-hard Culés in Bangalore. High energy, collective chants and special Blaugrana mocktails.',
     isUpcoming: true,
     entryFee: '₹200 (Includes welcome drink)',
@@ -46,7 +46,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '9:00 PM IST',
     venue: 'Buffalo Wild Wings, Church Street',
     venueAddress: 'Church St, Shanthala Nagar, Ashok Nagar, Bengaluru 560001',
-    poster: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/anwp49atacomxqvj0csu.jpg',
     description: 'Crucial top-4 battle! Gather with hundreds of Bengaluru Blaugrana supporters at the heart of Church Street.',
     isUpcoming: true,
     entryFee: '₹200 cover charge',
@@ -64,7 +64,7 @@ export const INITIAL_SCREENINGS: Screening[] = [
     time: '11:30 PM IST',
     venue: 'Koramangala Social, Bengaluru',
     venueAddress: 'Koramangala 7th Block, Bengaluru',
-    poster: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=1200&q=80',
+    poster: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/c7cyjp4njgm72k7crnio.jpg',
     description: 'Cup Final screening! 400+ Culés sang Cant del Barça as we lifted the trophy in thrilling fashion.',
     isUpcoming: false,
     entryFee: '₹200',
@@ -80,7 +80,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
     description: 'RSVP slots for the biggest match night of the season at Indiranagar are live. Early bird passes include limited edition Bengaluru Culés sticker packs.',
     date: 'August 18, 2026',
     category: 'Match',
-    image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/skx4wbmv6byfsuoi7ix9.jpg',
     ctaText: 'RSVP For Screening',
     ctaLink: '/screenings',
     isUrgent: true
@@ -101,7 +101,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
     description: 'Exclusive 2026/27 Supporters Club T-Shirts and Woven Scarves are now available in the official shop with local pickup at screenings.',
     date: 'August 10, 2026',
     category: 'Merch',
-    image: 'https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571429/Scarf_1_ubozbt.jpg',
     ctaText: 'Visit Shop',
     ctaLink: '/shop'
   },
@@ -119,51 +119,195 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
 export const INITIAL_GALLERY: GalleryItem[] = [
   {
     id: 'gal-1',
-    title: 'El Clásico Screening Victory',
+    title: 'Barça Screening Night — Full House',
     category: 'Screenings',
-    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Over 500 Bengaluru Culés erupt in celebration at Indiranagar during the 90th minute winner!',
-    date: 'April 2026'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/m4e0ttplvvhc3nvl21ss.jpg',
+    caption: 'Bengaluru Culés packed together under the lights cheering every pass and goal.',
+    date: 'Season 2026'
   },
   {
     id: 'gal-2',
-    title: 'Matchday Crowd Under The Lights',
+    title: 'Matchday Crowd Celebration',
     category: 'Matchdays',
-    imageUrl: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Bengaluru Culés gathered for matchday kickoff with scarves raised high.',
-    date: 'July 2026'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290437/ldmgsgnpqqplvasextek.jpg',
+    caption: 'Blaugrana scarves raised high in Indiranagar as Barça find the back of the net.',
+    date: 'Season 2026'
   },
   {
     id: 'gal-3',
-    title: 'Chant Atmosphere & Pre-Match Huddle',
-    category: 'Matchdays',
-    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Bengaluru Culés arm-in-arm chanting Cant del Barça before kickoff under stadium lights.',
-    date: 'March 2026'
+    title: 'Betis Matchday Screening',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290436/gxczy5mlndisi3subkyv.jpg',
+    caption: 'Chants echoing across the venue during our Real Betis La Liga watch party.',
+    date: 'Season 2026'
   },
   {
     id: 'gal-4',
-    title: 'Copa del Rey Final Watch Party',
+    title: 'Copa del Rey Matchday Atmosphere',
     category: 'Screenings',
-    imageUrl: 'https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Unforgettable cup final screening atmosphere in Koramangala.',
-    date: 'January 2026'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/wftkfgcvmid3qqyrt9hw.jpg',
+    caption: 'Electric knockout-night atmosphere with 300+ Bengaluru Culés.',
+    date: 'Season 2026'
   },
   {
     id: 'gal-5',
-    title: 'Champions League Midnight Screening',
+    title: 'Valencia Matchday Watch Party',
     category: 'Screenings',
-    imageUrl: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Late night screening crowd chanting in unison at Koramangala.',
-    date: 'May 2026'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290439/qxafzmhnl2n513sfjwoz.jpg',
+    caption: 'Pre-match huddle, jerseys on, and Cant del Barça before kickoff.',
+    date: 'Season 2026'
   },
   {
     id: 'gal-6',
-    title: 'Matchday Celebration & Flag Parade',
+    title: 'Atlético Madrid Screening Roar',
     category: 'Matchdays',
-    imageUrl: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Blaugrana flags waving across Indiranagar after a massive Barça victory.',
-    date: 'February 2026'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/kcucfn9dszn85jerhczz.jpg',
+    caption: 'Hands in the air after a massive Barça goal in Bengaluru.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-7',
+    title: 'Culés Together at Koramangala',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/uiu0i1utjr6lpnlxvipl.jpg',
+    caption: 'Friends, jerseys, and unmistakable Blaugrana spirit across the room.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-8',
+    title: 'Full-Time Screening Euphoria',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/bgaabd1rjgknffwrdrd0.jpg',
+    caption: 'Celebrating three points together until the final whistle.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-9',
+    title: 'Big Screen Matchday Setup',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/b6udbrjukviy3uz6dt5j.jpg',
+    caption: 'Standing room only as Bengaluru Culés lock in for kickoff.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-10',
+    title: 'Matchday Flags & Chants',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/lxtxwhn1kohlvhb3oxca.jpg',
+    caption: 'Waving the Blaugrana colours loud and proud in Namma Bengaluru.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-11',
+    title: 'Halftime Banter & Community',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290442/crnzegmqk1m6e4jygypk.jpg',
+    caption: 'Breaking down first-half tactics with fellow Bengaluru supporters.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-12',
+    title: 'Indiranagar Watch Party Crowd',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/anwp49atacomxqvj0csu.jpg',
+    caption: 'Hundreds of Culés turning Bengaluru into Spotify Camp Nou.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-13',
+    title: 'Cup Tie Screening Energy',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/c7cyjp4njgm72k7crnio.jpg',
+    caption: 'Tension, chants, and pure passion from kickoff to full time.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-14',
+    title: 'Post-Match Group Celebration',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/skx4wbmv6byfsuoi7ix9.jpg',
+    caption: 'Smiling faces after another unforgettable Barça screening night.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-15',
+    title: 'La Liga Screening Night',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg',
+    caption: 'Chants, claps, and Blaugrana pride filling every corner.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-16',
+    title: 'Matchday Family Photo',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290445/feereym7z8xlchfkgxid.jpg',
+    caption: 'Not just a fan club — a Bengaluru Barça family.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-17',
+    title: 'Midnight Kickoff Atmosphere',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/y4tebycfhsc7rqfzjwid.jpg',
+    caption: 'No matter the kickoff hour, Bengaluru Culés always show up.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-18',
+    title: 'Goal Reaction Under The Lights',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/sop8nu41t5eaejbvysnb.jpg',
+    caption: 'Pure unfiltered joy when the ball hits the back of the net.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-19',
+    title: 'Supporters Club Watch Party',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/uxvhweiprwy6kb9j1yeo.jpg',
+    caption: 'Packed tables and loud chants throughout all 90 minutes.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-20',
+    title: 'Blaugrana Banner & Crowd',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290448/lm39ey61qkxtpwhm01qa.jpg',
+    caption: 'Més Que Un Club alive in the heart of India’s garden city.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-21',
+    title: 'Screening Night Highlights',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/jpoogrqwqy0ztebhisun.jpg',
+    caption: 'Another memorable night with the FCB Bengaluru community.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-22',
+    title: 'Valencia Screening Roar',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290455/c5aauqrvcsizrdcy6o0z.jpg',
+    caption: 'Full-throated support from the first whistle to the last.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-23',
+    title: 'Culés Matchday Brotherhood',
+    category: 'Matchdays',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/the7vibuejfsrrwhmdeg.jpg',
+    caption: 'Sharing every high and low together as one club.',
+    date: 'Season 2026'
+  },
+  {
+    id: 'gal-24',
+    title: 'Visca El Barça • Bengaluru',
+    category: 'Screenings',
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290463/uoowr6sn3mpxdyyc0q1l.jpg',
+    caption: 'Closing out another unforgettable screening night in Bengaluru.',
+    date: 'Season 2026'
   }
 ];
 
@@ -241,7 +385,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     category: 'Global',
     description: '3,000+ football lovers brought together for the grand final screening in Bengaluru — unmatched atmosphere in the city.',
     trophiesCount: 3000,
-    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg'
   },
   {
     id: 'ach-02',
@@ -250,7 +394,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     category: 'Domestic',
     description: '500+ Culés screaming Cant del Barça under one roof — the biggest FC Barcelona watch party in India.',
     trophiesCount: 500,
-    imageUrl: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290445/feereym7z8xlchfkgxid.jpg'
   },
   {
     id: 'ach-1',
@@ -259,7 +403,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     category: 'European',
     description: 'From Wembley 1992 Koeman free-kick to Berlin 2015 treble coronation, European football dominance.',
     trophiesCount: 5,
-    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg'
   },
   {
     id: 'ach-2',
@@ -283,7 +427,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     year: '2009',
     category: 'Legend',
     description: 'The first and only club in Spanish history to win 6 trophies in a single calendar year under Pep Guardiola.',
-    imageUrl: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/okupylfzfiyrqp5aiwme.jpg'
   },
   {
     id: 'ach-5',
@@ -291,7 +435,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     year: '1979 - Present',
     category: 'La Masia',
     description: 'World-famous youth academy that produced Messi, Xavi, Iniesta, Busquets, Gavi, and Lamine Yamal.',
-    imageUrl: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80'
+    imageUrl: 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290446/sop8nu41t5eaejbvysnb.jpg'
   }
 ];
 

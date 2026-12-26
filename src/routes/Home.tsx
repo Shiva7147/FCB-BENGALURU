@@ -9,7 +9,8 @@ import { TestimonialsSection } from '../components/TestimonialsSection';
 import { useAdmin } from '../context/AdminContext';
 import { Screening } from '../types';
 import { Ticket, ExternalLink } from 'lucide-react';
-import heroImage from '../assets/hero_matchday.jpg';
+
+const HERO_SCREENING_IMG = 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1798290444/anwp49atacomxqvj0csu.jpg';
 
 export const Home: React.FC = () => {
   const { screenings, announcements, gallery, coreMembers } = useAdmin();
@@ -25,7 +26,7 @@ export const Home: React.FC = () => {
       <section className="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src={heroImage}
+            src={HERO_SCREENING_IMG}
             alt="Bengaluru Culés Matchday Screening"
             className="w-full h-full object-cover object-center filter brightness-65 contrast-110 scale-105"
           />
@@ -259,16 +260,16 @@ export const Home: React.FC = () => {
         {/* Asymmetric Editorial Photo Wall */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           <div className="md:col-span-8 h-80 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[0]?.imageUrl || heroImage} alt="Matchday screening crowd" className="w-full h-full object-cover" />
+            <img src={gallery[0]?.imageUrl || HERO_SCREENING_IMG} alt="Matchday screening crowd" className="w-full h-full object-cover" />
           </div>
           <div className="md:col-span-4 h-80 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[1]?.imageUrl || heroImage} alt="Chant leaders" className="w-full h-full object-cover" />
+            <img src={gallery[1]?.imageUrl || HERO_SCREENING_IMG} alt="Chant leaders" className="w-full h-full object-cover" />
           </div>
           <div className="md:col-span-4 h-64 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[2]?.imageUrl || heroImage} alt="Turf football" className="w-full h-full object-cover" />
+            <img src={gallery[2]?.imageUrl || HERO_SCREENING_IMG} alt="Matchday celebrations" className="w-full h-full object-cover" />
           </div>
           <div className="md:col-span-8 h-64 rounded-2xl overflow-hidden border border-white/10">
-            <img src={gallery[3]?.imageUrl || heroImage} alt="Bengaluru Culés meetup" className="w-full h-full object-cover" />
+            <img src={gallery[3]?.imageUrl || HERO_SCREENING_IMG} alt="Bengaluru Culés meetup" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>

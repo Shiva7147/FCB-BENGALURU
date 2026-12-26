@@ -290,7 +290,7 @@ export const AdminPanel: React.FC = () => {
       category: productForm.category,
       price: Number(productForm.price),
       originalPrice: Number(productForm.originalPrice),
-      imageUrl: productForm.imageUrl || 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
+      imageUrl: productForm.imageUrl || 'https://res.cloudinary.com/dy6mwk08r/image/upload/v1792571429/Scarf_1_ubozbt.jpg',
       sizes: sizesArray.length > 0 ? sizesArray : ['S', 'M', 'L', 'XL'],
       inStock: productForm.inStock,
       badge: productForm.badge,
@@ -1268,7 +1268,7 @@ export const AdminPanel: React.FC = () => {
                 <input
                   type="url"
                   required
-                  placeholder="https://images.unsplash.com/..."
+                  placeholder="https://res.cloudinary.com/..."
                   value={galleryForm.imageUrl}
                   onChange={e => setGalleryForm({ ...galleryForm, imageUrl: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"
